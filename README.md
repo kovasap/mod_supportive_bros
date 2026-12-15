@@ -1,144 +1,151 @@
-# README
+# Supportive Bros
 
-This mod reworks and expands upon the support abilities and passives present in
-Battle Brothers Reforged/Hardeneded.
+A Battle Brothers overhaul add-on that reworks and expands support items, company banner tactics, consumables, and specialized support perk groups for **Reforged** and **Hardened**.
 
-## Compatability
+## Compatibility & Requirements
 
-Requires Reforged and Hardened.
+- **Required**:
+  - [MSU](https://github.com/MSUTeam/MSU) (`>= 1.2.6`)
+  - [Dynamic Perks](https://github.com/Battle-Modders/mod_dynamic_perks) (`>= 0.5.0`)
+  - [Battle Brothers Reforged](https://github.com/Battle-Modders/mod-reforged)
+  - [Hardened](https://github.com/Darxo/Hardened)
+- **Optional (Built-in Support)**:
+  - [Expanded Backgrounds & Events (XBE)](https://github.com/Suor/battle-brothers-xbe) — thematic XBE backgrounds automatically receive tailored perk group chances.
+  - [Balanced Backgrounds](https://github.com/kovasap/mod_balanced_backgrounds) — queues cleanly after Balanced Backgrounds.
 
-## New / Improved Items
+### Building
 
-All items should be findable in town markets.
+Run `./zip_mod.sh` to package `mod_supportive_bros.zip`, then drop the zip file into your Battle Brothers `data/` directory.
 
-### Lute
+---
 
-Stays how it is currently.
+## New & Improved Items
 
-### Flute
+All musical instruments (**Lute**, **Flute**, **Drums**, and **War Horn**) can be found in both northern and southern town marketplaces.
 
-New item.  Wield in two hands.
+### Lute *(2H Musical Instrument)*
 
-Ability 1: Reinvigorate.
-7 AP, 25 Fat.
-Target an adjacent friendly brother.
-For a brother who has already passed their turn, instead make it so that it's
-like they waited instead and put them next in the turn order.
-If the brother waited, remove the waiting effect and put them next in the turn
-order.
-Regardless, restore 6 AP to the targeted brother.
+- Retains its Hardened behavior (**Play Battle Song** — 5 AP, 20 Fat, 4-tile radius stacking Resolve buff).
+- Fully integrates with all **Musician** perks (Dancing Feet, Musical Mastery, and Aggressive Song).
 
-### Drums
+### Flute *(New 2H Musical Instrument)*
 
-2h item, use same item that barbarians use.
+A carved wooden two-handed flute (`280` crowns, `-2` Max Fatigue) sold in town markets.
 
-Ability 1: Hasten
-9 AP, 50 Fat.
-Give all bros within 3 tiles the adrenaline effect and build 15 Fat on them.
-Can only be used once per combat.
+- **Reinvigorate** *(7 AP, 25 Fat, Range 1, not usable while engaged in melee)*:
+  - Targets an adjacent allied brother (non-fleeing, non-stunned).
+  - **If the brother already ended their turn**: treats them as if they had waited instead (applies Hardened's *Waiting* effect) and moves them **next in the turn order**.
+  - **If the brother waited**: removes the *Waiting* effect and moves them **next in the turn order**.
+  - **Always**: restores **6 AP** (up to their max AP) to the targeted brother.
 
-Keep "Drums of war" ability.
+### Drums *(2H Musical Instrument — Barbarian Drum)*
 
-### Horn
+Uses the player-equipable Barbarian Drum from Hardened.
 
-new 1h main hand item, like a war horn to blow.
+- **Drums of War** *(kept from Hardened)*: Recovers Fatigue based on Initiative and wakes sleeping allies within 5 tiles. Fully integrates with **Musician** perks.
+- **Hasten** *(9 AP, 50 Fat, 3-tile radius, once per combat, not usable while engaged in melee)*:
+  - Grants the **Adrenaline** effect to all non-fleeing, non-stunned allied brothers within 3 tiles (including self; allies who have not acted yet this round keep Adrenaline for next round).
+  - Builds **15 Fatigue** on each affected brother.
 
-Ability 1: Hold Steady.
-7 AP, 30 Fat.
-Give all bros within 3 tiles the hold steady effect from the tactician perk group.
+### War Horn *(New 1H Mainhand Musical Instrument)*
 
-Ability 2: Onslaught.
-7 AP, 30 Fat.
-Give all bros within 3 tiles the onslaught effect from the tactician perk group.
+A one-handed bronze-banded war horn (`350` crowns, `-2` Max Fatigue) that can be paired with a shield or offhand item, sold in town markets.
 
-### Banner
+- **Hold Steady** *(7 AP, 30 Fat, 3-tile radius, not usable while engaged in melee)*:
+  - Grants Hardened's **Hold Steady** effect (`effects.rf_hold_steady`, 2 rounds) to all valid allied brothers within 3 tiles.
+- **Onslaught** *(7 AP, 30 Fat, 3-tile radius, not usable while engaged in melee)*:
+  - Grants Hardened's **Onslaught** effect (`effects.rf_onslaught`, 2 rounds) to all valid allied brothers within 3 tiles.
 
-Rally the Troops is now a native skill of the banner.
+### Company Banner
 
-Gain new ability: Shields Up!
-4 AP, 20 Fat.
-All bros with the shieldwall skill use it and build 15 Fat.
+The player's battle standard receives expanded tactical commands and a round-by-round **Posture** system:
 
-The banner now has a new "posture" system.
-At the start of the round, the posture is "resolute", which has the normal
-effect of improving the resolve of all bros in the AoE of the banner.
+- **Rally the Troops** *(native skill)*: Automatically granted while wielding the Banner (without duplicating the skill if the brother also has the perk).
+- **Shields Up!** *(4 AP, 20 Fat)*:
+  - Every living, non-fleeing, non-stunned allied brother who has the **Shieldwall** skill and is armed with a shield (and not already in Shieldwall) immediately activates **Shieldwall** and builds **15 Fatigue**.
+- **Banner Posture System**:
+  - **Resolute** *(default at the start of every round)*: Provides the standard Banner AoE Resolve aura (`+10%` of bannerman's Resolve to allies within 4 tiles).
+  - **Switch to Aggressive Posture** *(3 AP, 10 Fat)*: Replaces the Resolute Resolve bonus until the start of the next round. All brothers within 4 tiles roll **2 positive morale checks** whenever hitting an enemy; if **both pass**, they go up a morale state.
+  - **Switch to Defensive Posture** *(3 AP, 10 Fat)*: Replaces the Resolute Resolve bonus until the start of the next round. All brothers within 4 tiles roll **2 positive morale checks** whenever being missed by an enemy attack; if **both pass**, they go up a morale state.
 
-The banner can switch posture for 3 AP 10 Fat to these options (each presented to the player as a different ability):
-
-1. Aggressive: Cause 2 positive morale checks whenever hitting an enemy.
-   If both pass, go up a morale state.
-2. Defensive: Cause 2 positive morale checks whenever being missed by an attack.
-   If both pass, go up a morale state.
+---
 
 ## Perk Group Reworks
 
-Remove the tactician perk group entirely.
+- **Tactician Removed**: The **Tactician** perk group (`pg.rf_tactician`) is removed completely from player perk trees. Its iconic effects (*Hold Steady* and *Onslaught*) now live on the **War Horn**.
 
-## New Perk Groups
+---
 
-Appear on thematic backgrounds (also those from
-https://github.com/Suor/battle-brothers-xbe).
-Have a chance to appear on other backgrounds as well as appropriate.
+## New Special Perk Groups
+
+Three new **Special Perk Groups** have been added. As Special Perk Groups, they roll independently of standard Shared/Weapon/Armor slots and do not consume a Shared perk group slot.
+
+*(Note: Battle Brothers / Reforged / Hardened perk trees have 7 tiers, so high-tier perks map to Tiers 6 and 7.)*
 
 ### Alchemist
 
-#### T1 Perk: Healer
-
-Bandages now heal all status effects, and can heal wounds that were received
-whenever in battle.
-They now cost 2 AP to use and also heal 15 health.
-
-#### T4 Perk: Poisoner
-
-Use of any poison item now additionally applies poison on the weapons of all
-adjacent bros.
-Applying poison only takes 2 AP and 5 Fat.
-
-#### T9 Perk: Master of Fire
-
-All fire effects applied by this character have triple duration (including
-setting tiles on fire).
-Fire damage is more likely to inflict injuries.
+| Tier | Perk | Effect |
+| :--- | :--- | :--- |
+| **T1** | **Healer** | Bandages cost **2 AP**, heal **15 HP**, cure **all negative status effects** (bleeding, poisons, acid, stuns, daze, stagger, roots/nets/webs, Reforged/Hardened combat debuffs, etc.), and can treat **any temporary injury received at any point during the current battle**. |
+| **T4** | **Poisoner** | Applying any poison item costs only **2 AP and 5 Fat**, and additionally coats the weapons of **all adjacent allied brothers** with the same poison. |
+| **T7** | **Master of Fire** | All fire effects applied by this character have **triple duration** (e.g., Fire Pots and Flaming Arrows burn for **6 rounds** instead of 2). Fire damage dealt by this character (including burning tiles they created) has a **33% lower injury threshold**, making burn injuries much more likely. |
 
 ### Musician
 
-#### T1 Perk: Dancing Feet
-
-Use of any musical item skill restores 3 AP.
-
-#### T5 Perk: Musical Mastery
-
-All musical item fatigue costs are reduced by 20%.
-
-Use of a musical skill causes a positive morale check to a randomly selected
-affected brother.
-
-<add something else here?>
-
-#### T8 Perk: Aggressive Song
-
-Causes a negative morale check to all enemies in the area of effect of a song.
+| Tier | Perk | Effect |
+| :--- | :--- | :--- |
+| **T1** | **Dancing Feet** | Using any musical instrument skill (Lute, Flute, Drums, or War Horn) restores **3 AP**. |
+| **T5** | **Musical Mastery** | Reduces Fatigue cost of all musical instrument skills by **20%**, increases their AoE radius by **+1 tile**, and triggers a **positive morale check** on one randomly selected affected ally whenever a musical skill is used. |
+| **T6** | **Aggressive Song** | Using a musical instrument skill triggers a **negative morale check** (Mental Attack) on **all enemies within the skill's AoE**. |
 
 ### Cultist
 
-#### T3 Perk: Blood Sacrifice
+| Tier | Perk | Effect |
+| :--- | :--- | :--- |
+| **T3** | **Blood Sacrifice** | Unlocks the **Share Blood** dagger skill (**3 AP, 20 Fat**). The user takes **20 direct HP damage** and gains **2 stacks of Bleeding**, coating the weapons of all adjacent brothers (and self) in blood as if they just scored a kill, and triggering all **on-kill perks and abilities** (Killing Frenzy, Berserk, Heartseeker, Battle Flow, etc.) for adjacent brothers and self. *(Off-turn allies with unspent Berserk receive `+4 AP` immediately if waiting, or on their next turn.)* |
+| **T5** | **Deranged Yell** | Unlocks the **Deranged Yell** active skill (**7 AP, 30 Fat**, Range 1). Unleashes a short, wide 5-tile cone (2 adjacent tiles in front + 3 tiles directly behind them) triggering a **negative morale check** (Mental Attack) on every enemy inside. |
+| **T7** | **Heartseeker** | Whenever this character kills an enemy, they gain **+15 Melee Skill for 3 turns** and **glowing dark red eyes** for the duration. |
 
-Add a new dagger ability "Share Blood" (3 AP 20 Fat) that coats the weapons of all adjacent brothers in blood as if they just got a kill.  Then trigger all "on kill" perks/abilities of those characters and self (like killing frenzy, berzerk, etc.).  When using the skill take 20 hp damage and gain 2 stacks of bleeding.
+---
 
-#### T5 Perk: Deranged Yell
+## Background Perk Group Chances
 
-7AP 30 Fat.  Cause a negative morale check to all enemies in a cone shape (similar to the handgonne, but shorter and wider, hitting 2 adjacent targets).
+Each Special Perk Group has a **base chance** on unlisted backgrounds, multiplied by background affinity (`Guaranteed` = 100%, `Excluded` = 0%). Backgrounds marked *(XBE)* come from [Expanded Backgrounds & Events](https://github.com/Suor/battle-brothers-xbe).
 
-#### T9 Perk: Heartseeker
+### Alchemist *(Base Chance: 3%)*
 
-When killing an enemy, gain 15 melee skill for 3 turns (and dark red eyes).
+| Likelihood | Chance | Vanilla / Reforged Backgrounds | XBE Backgrounds |
+| :--- | :--- | :--- | :--- |
+| **Guaranteed** | `100%` | Anatomist, Beast Slayer, Witchhunter | Druid, Herbalist, Surgeon |
+| **High** | `24%` | Assassin (Northern & Southern), Historian, Monk, Ratcatcher | Cook, Gardener, Painter, Torturer |
+| **Moderate** | `12%` | Apprentice, Houndmaster, Hunter, Killer on the Run, Poacher | Atilliator, Bounty Hunter, Cartographer, Leper, Locksmith |
+| **Base** | `3%` | All other backgrounds not listed below | All other XBE backgrounds not listed below |
+| **Excluded** | `0%` | Barbarian, Wildman | — |
+
+### Musician *(Base Chance: 3%)*
+
+| Likelihood | Chance | Vanilla / Reforged Backgrounds | XBE Backgrounds |
+| :--- | :--- | :--- | :--- |
+| **Guaranteed** | `100%` | Belly Dancer, Juggler, Minstrel | — |
+| **High** | `24%` | Adventurous Noble, Barbarian, Eunuch, Gambler, Pimp | Barkeep, Con Artist, Folk Hero, Painter, Pirate |
+| **Moderate** | `12%` | Apprentice, Messenger, Peddler, Servant, Squire, Vagabond, Wildman | Cobbler, Dissenter, Drifter, Outlander, Roofer |
+| **Base** | `3%` | All other backgrounds not listed below | All other XBE backgrounds not listed below |
+| **Excluded** | `0%` | Converted Cultist, Cultist, Flagellant, Monk Turned Flagellant | Hangman, Torturer |
+
+### Cultist *(Base Chance: 2%)*
+
+| Likelihood | Chance | Vanilla / Reforged Backgrounds | XBE Backgrounds |
+| :--- | :--- | :--- | :--- |
+| **Guaranteed** | `100%` | Converted Cultist, Cultist, Flagellant, Monk Turned Flagellant | Hangman, Torturer |
+| **High** | `20%` | Butcher, Crucified, Executioner, Gravedigger, Graverobber, Killer on the Run, Pacified Flagellant | Berserker, Druid, Leper |
+| **Moderate** | `8%` | Anatomist, Assassin (Northern & Southern), Barbarian, Beggar, Cripple, Ratcatcher, Wildman | Dissenter, Outlander, Surgeon |
+| **Base** | `2%` | All other backgrounds not listed below | All other XBE backgrounds not listed below |
+| **Excluded** | `0%` | Adventurous Noble, Crusader, Monk, Old Paladin, Paladin, Regent in Absentia, Witchhunter | Paladin Commander |
+
+---
 
 ## Misc Changes
 
-Poison items now have 3 uses before they are consumed (tracked as a number N/3
-displayed on the item).
-
-Pots now have 2 uses before they are consumed (tracked in the same way as poison items). 
-
-Using bandages on bros now make their injuries treated if they were applied 2
-turns after receiving the injury (up from 1 in hardened).
+- **Multi-Use Poisons (`N/3`)**: Goblin Poison and Poisoned Oil (Spider Poison) now have **3 uses** before being consumed, displayed as `N/3` on the item icon. Partial items scale proportionally in sell value and cannot be refilled with repair tools.
+- **Multi-Use Pots & Flasks (`N/2`)**: **Fire Pot**, **Flash Pot**, **Smoke Pot**, **Gravedust Pot** (Reforged), **Acid Flask**, and **Flask of Blessed Water** now have **2 uses** before being consumed (both when thrown from offhand and when slung from the bag via Reforged), displayed as `N/2` on the item icon. Partial pots cannot be refilled by tools or ammunition.
+- **Bandage Treatment Window**: Bandages now treat temporary injuries applied up to **2 rounds** after receiving the injury (up from `1` round in Hardened).
