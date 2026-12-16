@@ -11,7 +11,7 @@
 
 ::SupportiveBros.HooksMod.hook("scripts/skills/actives/bandage_ally_skill", function(q) {
 	// Up from 1 in Hardened
-	q.m.TreatableRoundWindow <- 2;
+	q.m.TreatableRoundWindow = 2;
 
 	q.onAfterUpdate = @(__original) function( _properties )
 	{

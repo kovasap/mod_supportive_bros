@@ -49,3 +49,8 @@ local loadOrder = [
 {
 	::include("mod_supportive_bros/hooks_afterhooks/perk_groups");
 }, ::Hooks.QueueBucket.AfterHooks);
+
+::SupportiveBros.HooksMod.queue(loadOrder, function()
+{
+	::include("mod_supportive_bros/hooks_first_world_init/perks_adjusted");
+}, ::Hooks.QueueBucket.FirstWorldInit);

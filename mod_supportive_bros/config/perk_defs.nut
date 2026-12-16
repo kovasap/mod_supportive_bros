@@ -39,6 +39,14 @@
 		IconDisabled = "ui/perks/perk_sb_dancing_feet_sw.png"
 	},
 	{
+		ID = "perk.sb_war_song",
+		Script = "scripts/skills/perks/perk_sb_war_song",
+		Name = ::Const.Strings.PerkName.SB_WarSong,
+		Tooltip = ::Const.Strings.PerkDescription.SB_WarSong,
+		Icon = "ui/perks/perk_sb_war_song.png",
+		IconDisabled = "ui/perks/perk_sb_war_song_sw.png"
+	},
+	{
 		ID = "perk.sb_musical_mastery",
 		Script = "scripts/skills/perks/perk_sb_musical_mastery",
 		Name = ::Const.Strings.PerkName.SB_MusicalMastery,

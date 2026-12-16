@@ -1,7 +1,7 @@
 // =========================================================================================
 // Supportive Bros - Musician Special Perk Group
 // =========================================================================================
-// T1: Dancing Feet | T5: Musical Mastery | T6 (mapped from T8): Aggressive Song
+// T1: Dancing Feet | T2: Quick Hands | T4: War Song | T5: Musical Mastery | T6: Aggressive Song
 // =========================================================================================
 
 this.pg_special_sb_musician <- ::inherit(::DynamicPerks.Class.SpecialPerkGroup, {
@@ -57,9 +57,9 @@ this.pg_special_sb_musician <- ::inherit(::DynamicPerks.Class.SpecialPerkGroup, 
 		this.m.Chance = 3;
 		this.m.Tree = [
 			["perk.sb_dancing_feet"],
+			["perk.quick_hands"],
 			[],
-			[],
-			[],
+			["perk.sb_war_song"],
 			["perk.sb_musical_mastery"],
 			["perk.sb_aggressive_song"],
 			[]

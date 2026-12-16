@@ -95,6 +95,8 @@ Three new **Special Perk Groups** have been added. As Special Perk Groups, they 
 | Tier | Perk | Effect |
 | :--- | :--- | :--- |
 | **T1** | **Dancing Feet** | Using any musical instrument skill (Lute, Flute, Drums, or War Horn) restores **3 AP**. |
+| **T2** | **Quick Hands** | Standard Quick Hands perk — makes swapping between musical instruments and weapons effortless. |
+| **T4** | **War Song** | After using any musical instrument skill, gain **+15 Melee Skill for 2 turns**. |
 | **T5** | **Musical Mastery** | Reduces Fatigue cost of all musical instrument skills by **20%**, increases their AoE radius by **+1 tile**, and triggers a **positive morale check** on one randomly selected affected ally whenever a musical skill is used. |
 | **T6** | **Aggressive Song** | Using a musical instrument skill triggers a **negative morale check** (Mental Attack) on **all enemies within the skill's AoE**. |
 
@@ -103,7 +105,9 @@ Three new **Special Perk Groups** have been added. As Special Perk Groups, they 
 | Tier | Perk | Effect |
 | :--- | :--- | :--- |
 | **T3** | **Blood Sacrifice** | Unlocks the **Share Blood** dagger skill (**3 AP, 20 Fat**). The user takes **20 direct HP damage** and gains **2 stacks of Bleeding**, coating the weapons of all adjacent brothers (and self) in blood as if they just scored a kill, and triggering all **on-kill perks and abilities** (Killing Frenzy, Berserk, Heartseeker, Battle Flow, etc.) for adjacent brothers and self. *(Off-turn allies with unspent Berserk receive `+4 AP` immediately if waiting, or on their next turn.)* |
+| **T3** | **Menacing** | Reforged/Hardened Menacing perk (`+10` Threat), enhanced to also inflict **-15 Melee Skill** on adjacent enemies whose morale is below Steady. |
 | **T5** | **Deranged Yell** | Unlocks the **Deranged Yell** active skill (**7 AP, 30 Fat**, Range 1). Unleashes a short, wide 5-tile cone (2 adjacent tiles in front + 3 tiles directly behind them) triggering a **negative morale check** (Mental Attack) on every enemy inside. |
+| **T5** | **Fearsome** | Standard Fearsome perk — pairs with Menacing and Deranged Yell to shatter enemy morale. |
 | **T7** | **Heartseeker** | Whenever this character kills an enemy, they gain **+15 Melee Skill for 3 turns** and **glowing dark red eyes** for the duration. |
 
 ---

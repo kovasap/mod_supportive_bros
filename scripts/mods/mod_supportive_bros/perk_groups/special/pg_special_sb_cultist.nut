@@ -1,7 +1,7 @@
 // =========================================================================================
 // Supportive Bros - Cultist Special Perk Group
 // =========================================================================================
-// T3: Blood Sacrifice | T5: Deranged Yell | T7 (mapped from T9): Heartseeker
+// T3: Blood Sacrifice, Menacing | T5: Deranged Yell, Fearsome | T7: Heartseeker
 // =========================================================================================
 
 this.pg_special_sb_cultist <- ::inherit(::DynamicPerks.Class.SpecialPerkGroup, {
@@ -62,9 +62,9 @@ this.pg_special_sb_cultist <- ::inherit(::DynamicPerks.Class.SpecialPerkGroup, {
 		this.m.Tree = [
 			[],
 			[],
-			["perk.sb_blood_sacrifice"],
+			["perk.sb_blood_sacrifice", "perk.rf_menacing"],
 			[],
-			["perk.sb_deranged_yell"],
+			["perk.sb_deranged_yell", "perk.fearsome"],
 			[],
 			["perk.sb_heartseeker"]
 		];

@@ -75,6 +75,21 @@ local newPerks = [
 		})
 	},
 	{
+		Key = "SB_WarSong",
+		Name = "War Song",
+		Description = ::UPD.getDescription({
+			Fluff = "The same rhythm that lifts your brothers guides your blade straight to the mark.",
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"After using any musical instrument skill, gain " + ::MSU.Text.colorPositive("+15") + " [$ $|Concept.MeleeSkill] for " + ::MSU.Text.colorPositive("2") + " turns"
+					]
+				}
+			]
+		})
+	},
+	{
 		Key = "SB_MusicalMastery",
 		Name = "Musical Mastery",
 		Description = ::UPD.getDescription({

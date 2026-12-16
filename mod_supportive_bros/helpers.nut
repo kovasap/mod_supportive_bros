@@ -46,6 +46,20 @@
 		}
 	}
 
+	// T4: War Song - grant +15 Melee Skill for 2 turns after playing any music
+	if (_user.getSkills().hasSkill("perk.sb_war_song"))
+	{
+		local existing = _user.getSkills().getSkillByID("effects.sb_war_song");
+		if (existing != null)
+		{
+			existing.reset();
+		}
+		else
+		{
+			_user.getSkills().add(::new("scripts/skills/effects/sb_war_song_effect"));
+		}
+	}
+
 	// T5: Musical Mastery - positive morale check to one randomly selected affected brother
 	if (_user.getSkills().hasSkill("perk.sb_musical_mastery") && _affectedAllies != null && _affectedAllies.len() > 0)
 	{
