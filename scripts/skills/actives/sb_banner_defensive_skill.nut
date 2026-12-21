@@ -4,7 +4,7 @@ this.sb_banner_defensive_skill <- ::inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.sb_banner_defensive";
 		this.m.Name = "Banner Posture: Defensive";
-		this.m.Description = "Plant the company banner into a defensive posture until the start of the next round, bolstering the morale of nearby brothers whenever enemy attacks fail to strike them.";
+		this.m.Description = "Plant the company banner into a defensive posture, bolstering the morale of nearby brothers whenever enemy attacks fail to strike them until you switch to another posture.";
 		this.m.Icon = "skills/sb_banner_defensive.png";
 		this.m.IconDisabled = "skills/sb_banner_defensive_sw.png";
 		this.m.Overlay = "perk_42_active";
@@ -32,7 +32,7 @@ this.sb_banner_defensive_skill <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/morale.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Switch the banner to [color=" + ::Const.UI.Color.PositiveValue + "]Defensive[/color] posture until the start of the next [round|Concept.Round] (replacing Resolute's [$ $|Concept.Bravery] bonus)")
+				text = ::Reforged.Mod.Tooltips.parseString("Switch the banner to [color=" + ::Const.UI.Color.PositiveValue + "]Defensive[/color] posture (stays active until you switch to another posture, replacing Resolute's [$ $|Concept.Bravery] bonus)")
 			},
 			{
 				id = 11,

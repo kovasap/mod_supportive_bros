@@ -33,8 +33,10 @@ All musical instruments (**Lute**, **Flute**, **Drums**, and **War Horn**) can b
 
 ### Lute *(2H Musical Instrument)*
 
-- Retains its Hardened behavior (**Play Battle Song** — 5 AP, 20 Fat, 4-tile radius stacking Resolve buff).
-- Fully integrates with all **Musician** perks (Dancing Feet, Musical Mastery, and Aggressive Song).
+- **Play Battle Song** *(kept from Hardened)*: 5 AP, 20 Fat, 4-tile radius stacking Resolve buff.
+- **Energizing Earworm** *(6 AP, 30 Fat, 4-tile radius, not usable while engaged in melee)*:
+  - All non-fleeing, non-stunned allied brothers within 4 tiles gain **Energizing Earworm**, reducing the Fatigue cost of their next ability by **-10 Fatigue**.
+- Both skills fully integrate with all **Musician** perks (Dancing Feet, War Song, Musical Mastery, and Aggressive Song).
 
 ### Flute *(New 2H Musical Instrument)*
 
@@ -45,6 +47,8 @@ A carved wooden two-handed flute (`280` crowns, `-2` Max Fatigue) sold in town m
   - **If the brother already ended their turn**: treats them as if they had waited instead (applies Hardened's *Waiting* effect) and moves them **next in the turn order**.
   - **If the brother waited**: removes the *Waiting* effect and moves them **next in the turn order**.
   - **Always**: restores **6 AP** (up to their max AP) to the targeted brother.
+- **Distracting Dirge** *(7 AP, 30 Fat, 4-tile radius, not usable while engaged in melee)*:
+  - All enemies within 4 tiles suffer **-10 Melee Skill** and **-10 Ranged Skill** for **2 turns**.
 
 ### Drums *(2H Musical Instrument — Barbarian Drum)*
 
@@ -66,21 +70,22 @@ A one-handed bronze-banded war horn (`350` crowns, `-2` Max Fatigue) that can be
 
 ### Company Banner
 
-The player's battle standard receives expanded tactical commands and a round-by-round **Posture** system:
+The player's battle standard receives native rallying and a pure-toggle **Posture** system:
 
 - **Rally the Troops** *(native skill)*: Automatically granted while wielding the Banner (without duplicating the skill if the brother also has the perk).
-- **Shields Up!** *(4 AP, 20 Fat)*:
-  - Every living, non-fleeing, non-stunned allied brother who has the **Shieldwall** skill and is armed with a shield (and not already in Shieldwall) immediately activates **Shieldwall** and builds **15 Fatigue**.
-- **Banner Posture System**:
-  - **Resolute** *(default at the start of every round)*: Provides the standard Banner AoE Resolve aura (`+10%` of bannerman's Resolve to allies within 4 tiles).
-  - **Switch to Aggressive Posture** *(3 AP, 10 Fat)*: Replaces the Resolute Resolve bonus until the start of the next round. All brothers within 4 tiles roll **2 positive morale checks** whenever hitting an enemy; if **both pass**, they go up a morale state.
-  - **Switch to Defensive Posture** *(3 AP, 10 Fat)*: Replaces the Resolute Resolve bonus until the start of the next round. All brothers within 4 tiles roll **2 positive morale checks** whenever being missed by an enemy attack; if **both pass**, they go up a morale state.
+- **Banner Posture System** *(pure toggles — once switched, a posture stays active until you switch to another posture)*:
+  - **Resolute** *(default at combat start; toggleable for 3 AP, 10 Fat)*: Provides the standard Banner AoE Resolve aura (`+10%` of bannerman's Resolve to allies within 4 tiles).
+  - **Aggressive** *(3 AP, 10 Fat)*: Replaces the Resolute Resolve bonus until switched. All brothers within 4 tiles roll **2 positive morale checks** whenever hitting an enemy; if **both pass**, they go up a morale state.
+  - **Defensive** *(3 AP, 10 Fat)*: Replaces the Resolute Resolve bonus until switched. All brothers within 4 tiles roll **2 positive morale checks** whenever being missed by an enemy attack; if **both pass**, they go up a morale state.
 
 ---
 
 ## Perk Group Reworks
 
 - **Tactician Removed**: The **Tactician** perk group (`pg.rf_tactician`) is removed completely from player perk trees. Its iconic effects (*Hold Steady* and *Onslaught*) now live on the **War Horn**.
+- **Shield Perk Group — New T6 Perk: Shields Up!**:
+  - Unlocks the **Shields Up!** active skill (**4 AP, 20 Fat**, requires an equipped Shield).
+  - Every living, non-fleeing, non-stunned allied brother who has the **Shieldwall** skill and is armed with a shield (and not already in Shieldwall) immediately activates **Shieldwall** and builds **15 Fatigue**.
 
 ---
 

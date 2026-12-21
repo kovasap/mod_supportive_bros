@@ -10,6 +10,7 @@
 ::include("mod_supportive_bros/hooks/entity/tactical/actor");
 ::include("mod_supportive_bros/hooks/entity/tactical/human");
 ::include("mod_supportive_bros/hooks/config/tactical_entity_common");
+::include("mod_supportive_bros/hooks/items/weapons/lute");
 ::include("mod_supportive_bros/hooks/items/weapons/barbarians/drum_item");
 ::include("mod_supportive_bros/hooks/items/tools/player_banner");
 ::include("mod_supportive_bros/hooks/items/accessory/poison_items");

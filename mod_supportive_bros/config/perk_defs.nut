@@ -87,5 +87,15 @@
 		Tooltip = ::Const.Strings.PerkDescription.SB_Heartseeker,
 		Icon = "ui/perks/perk_sb_heartseeker.png",
 		IconDisabled = "ui/perks/perk_sb_heartseeker_sw.png"
+	},
+
+	// Shield
+	{
+		ID = "perk.sb_shields_up",
+		Script = "scripts/skills/perks/perk_sb_shields_up",
+		Name = ::Const.Strings.PerkName.SB_ShieldsUp,
+		Tooltip = ::Const.Strings.PerkDescription.SB_ShieldsUp,
+		Icon = "ui/perks/perk_sb_shields_up.png",
+		IconDisabled = "ui/perks/perk_sb_shields_up_sw.png"
 	}
 ]);

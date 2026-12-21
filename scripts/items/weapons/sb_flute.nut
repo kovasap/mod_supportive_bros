@@ -33,5 +33,6 @@ this.sb_flute <- ::inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.onEquip();
 		this.addSkill(::new("scripts/skills/actives/sb_reinvigorate_skill"));
+		this.addSkill(::new("scripts/skills/actives/sb_distracting_dirge_skill"));
 	}
 });

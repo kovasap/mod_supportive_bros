@@ -7,8 +7,10 @@
 // -----------------------------------------------------------------------------------------
 ::SupportiveBros.MusicalSkillIDs <- {
 	["actives.hd_battle_song"] = true,
+	["actives.sb_energizing_earworm"] = true,
 	["actives.drums_of_war"] = true,
 	["actives.sb_reinvigorate"] = true,
+	["actives.sb_distracting_dirge"] = true,
 	["actives.sb_hasten"] = true,
 	["actives.sb_horn_hold_steady"] = true,
 	["actives.sb_horn_onslaught"] = true
@@ -240,7 +242,10 @@
 	["effects.hd_grave_chill"] = true,
 	["effects.hd_intoxication"] = true,
 	["effects.hd_reload_disorientation"] = true,
-	["effects.hd_wait"] = true
+	["effects.hd_wait"] = true,
+
+	// Supportive Bros Debuffs
+	["effects.sb_distracting_dirge"] = true
 };
 
 ::SupportiveBros.isHealableNegativeStatus <- function( _skill )

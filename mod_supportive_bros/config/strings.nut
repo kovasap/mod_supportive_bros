@@ -171,6 +171,27 @@ local newPerks = [
 				}
 			]
 		})
+	},
+
+	// -------------------------------------------------------------------------------------
+	// Shield Perk Group Addition
+	// -------------------------------------------------------------------------------------
+	{
+		Key = "SB_ShieldsUp",
+		Name = "Shields Up!",
+		Description = ::UPD.getDescription({
+			Fluff = "Raise your shield and roar the command — the entire line locks together as one wall.",
+			Requirement = "Shield",
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Active,
+					Description = [
+						"Unlocks the [Shields Up!|Skill+sb_shields_up_skill] skill while wielding a Shield",
+						"Every allied brother with the [$ $|Skill+shieldwall] skill immediately activates [$ $|Skill+shieldwall_effect] and builds " + ::MSU.Text.colorNegative("15") + " [Fatigue|Concept.Fatigue]"
+					]
+				}
+			]
+		})
 	}
 ];
 

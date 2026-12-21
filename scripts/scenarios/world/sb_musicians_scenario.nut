@@ -34,7 +34,7 @@ this.sb_musicians_scenario <- ::inherit("scripts/scenarios/world/starting_scenar
 			{ bg = "anatomist_background",       pg = "pg.special.sb_alchemist", pos = 14 },
 			{ bg = "cultist_background",         pg = "pg.special.sb_cultist",   pos = 4  },
 			{ bg = "retired_soldier_background", pg = null,                      pos = 5  },
-			{ bg = "caravan_hand_background",    pg = null,                      pos = 3  }
+			{ bg = "caravan_hand_background",    pg = "pg.rf_shield",            pos = 3  }
 		];
 
 		local bros = [];

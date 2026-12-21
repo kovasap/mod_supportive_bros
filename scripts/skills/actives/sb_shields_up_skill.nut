@@ -39,6 +39,11 @@ this.sb_shields_up_skill <- ::inherit("scripts/skills/skill", {
 		return ret;
 	}
 
+	function isUsable()
+	{
+		return this.skill.isUsable() && this.getContainer().getActor().isArmedWithShield();
+	}
+
 	function onUse( _user, _targetTile )
 	{
 		foreach (ally in ::Tactical.Entities.getInstancesOfFaction(_user.getFaction()))

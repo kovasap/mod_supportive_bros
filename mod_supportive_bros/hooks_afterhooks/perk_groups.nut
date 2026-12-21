@@ -24,6 +24,13 @@ if (sharedPgc != null)
 ::DynamicPerks.PerkGroups.add(::new("scripts/mods/mod_supportive_bros/perk_groups/special/pg_special_sb_musician"));
 ::DynamicPerks.PerkGroups.add(::new("scripts/mods/mod_supportive_bros/perk_groups/special/pg_special_sb_cultist"));
 
+// 3. Add Shields Up! to Tier 6 of the Shield perk group
+local pgShieldGroup = ::DynamicPerks.PerkGroups.findById("pg.rf_shield");
+if (pgShieldGroup != null)
+{
+	pgShieldGroup.addPerk("perk.sb_shields_up", 6);
+}
+
 // 3. Recompute PerkGroupIDs on ::Const.Perks.LookupMap (matching Hardened's post-edit refresh)
 foreach (perk in ::Const.Perks.LookupMap)
 {

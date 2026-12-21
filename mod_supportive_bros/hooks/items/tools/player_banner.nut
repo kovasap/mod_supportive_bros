@@ -2,9 +2,8 @@
 // Supportive Bros - Player Banner Hook
 // =========================================================================================
 // - Rally the Troops is now a native skill of the banner.
-// - Adds Shields Up! (4 AP, 20 Fat).
-// - Adds Banner Posture system (Resolute at round start; switch to Aggressive / Defensive
-//   for 3 AP, 10 Fat).
+// - Adds pure-toggle Banner Posture system (starts in Resolute at combat start; switch
+//   between Resolute, Aggressive, and Defensive for 3 AP, 10 Fat — stays active until switched).
 // =========================================================================================
 
 ::SupportiveBros.HooksMod.hook("scripts/items/tools/player_banner", function(q) {
@@ -37,7 +36,7 @@
 			this.addSkill(::new("scripts/skills/actives/rally_the_troops"));
 		}
 
-		this.addSkill(::new("scripts/skills/actives/sb_shields_up_skill"));
+		this.addSkill(::new("scripts/skills/actives/sb_banner_resolute_skill"));
 		this.addSkill(::new("scripts/skills/actives/sb_banner_aggressive_skill"));
 		this.addSkill(::new("scripts/skills/actives/sb_banner_defensive_skill"));
 		this.addSkill(::new("scripts/skills/special/sb_banner_posture_tracker"));

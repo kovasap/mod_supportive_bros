@@ -4,7 +4,7 @@ this.sb_banner_aggressive_skill <- ::inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.sb_banner_aggressive";
 		this.m.Name = "Banner Posture: Aggressive";
-		this.m.Description = "Dip the company banner forward into an aggressive posture until the start of the next round, spurring nearby brothers to surge in morale whenever they strike the enemy.";
+		this.m.Description = "Dip the company banner forward into an aggressive posture, spurring nearby brothers to surge in morale whenever they strike the enemy until you switch to another posture.";
 		this.m.Icon = "skills/sb_banner_aggressive.png";
 		this.m.IconDisabled = "skills/sb_banner_aggressive_sw.png";
 		this.m.Overlay = "perk_42_active";
@@ -32,7 +32,7 @@ this.sb_banner_aggressive_skill <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/morale.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Switch the banner to [color=" + ::Const.UI.Color.PositiveValue + "]Aggressive[/color] posture until the start of the next [round|Concept.Round] (replacing Resolute's [$ $|Concept.Bravery] bonus)")
+				text = ::Reforged.Mod.Tooltips.parseString("Switch the banner to [color=" + ::Const.UI.Color.PositiveValue + "]Aggressive[/color] posture (stays active until you switch to another posture, replacing Resolute's [$ $|Concept.Bravery] bonus)")
 			},
 			{
 				id = 11,
