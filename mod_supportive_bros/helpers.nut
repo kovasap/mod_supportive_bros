@@ -178,82 +178,20 @@
 };
 
 // -----------------------------------------------------------------------------------------
-// Healer Perk: Removable Negative Status Effects
+// Battle Medic Perk: Curable Bleeding, Poison, and Acid Effects
 // -----------------------------------------------------------------------------------------
-::SupportiveBros.HealableNegativeEffectIDs <- {
-	// Vanilla DoTs, Poisons, Acid
+::SupportiveBros.BattleMedicCurableEffectIDs <- {
 	["effects.bleeding"] = true,
 	["effects.goblin_poison"] = true,
 	["effects.spider_poison"] = true,
 	["effects.acid"] = true,
-	["effects.lindwurm_acid"] = true,
-	["effects.holy_water"] = true,
-
-	// Vanilla Debuffs & CC
-	["effects.dazed"] = true,
-	["effects.staggered"] = true,
-	["effects.distracted"] = true,
-	["effects.debilitated"] = true,
-	["effects.disarmed"] = true,
-	["effects.stunned"] = true,
-	["effects.shellshocked"] = true,
-	["effects.chilled"] = true,
-	["effects.overwhelmed"] = true,
-	["effects.withered"] = true,
-	["effects.horrified"] = true,
-	["effects.sleeping"] = true,
-	["effects.nightmare"] = true,
-	["effects.charmed"] = true,
-	["effects.hex_slave"] = true,
-	["effects.insect_swarm"] = true,
-	["effects.taunted"] = true,
-	["effects.net"] = true,
-	["effects.web"] = true,
-	["effects.rooted"] = true,
-	["effects.kraken_ensnare"] = true,
-	["effects.serpent_ensnare"] = true,
-	["effects.whipped"] = true,
-
-	// Reforged Debuffs
-	["effects.rf_arrow_to_the_knee_debuff"] = true,
-	["effects.rf_barrow_chant_debuff"] = true,
-	["effects.rf_bearded_blade"] = true,
-	["effects.rf_between_the_eyes"] = true,
-	["effects.rf_cheap_trick"] = true,
-	["effects.rf_deep_impact"] = true,
-	["effects.rf_dented_armor"] = true,
-	["effects.rf_dismantled"] = true,
-	["effects.rf_encumbrance"] = true,
-	["effects.rf_frostbound"] = true,
-	["effects.rf_grave_chill"] = true,
-	["effects.rf_grieving_malaise"] = true,
-	["effects.rf_hooked_shield"] = true,
-	["effects.rf_numbness"] = true,
-	["effects.rf_rattled"] = true,
-	["effects.rf_sanguine_curse"] = true,
-	["effects.rf_trip_artist"] = true,
-	["effects.rf_unnerving_presence"] = true,
-	["effects.rf_whimpering_veil"] = true,
-	["effects.rf_worn_down"] = true,
-
-	// Hardened Debuffs
-	["effects.hd_cursed"] = true,
-	["effects.hd_disrupted_flow"] = true,
-	["effects.hd_grave_chill"] = true,
-	["effects.hd_intoxication"] = true,
-	["effects.hd_reload_disorientation"] = true,
-	["effects.hd_wait"] = true,
-
-	// Supportive Bros Debuffs
-	["effects.sb_distracting_dirge"] = true
+	["effects.lindwurm_acid"] = true
 };
 
-::SupportiveBros.isHealableNegativeStatus <- function( _skill )
+::SupportiveBros.isBattleMedicCurable <- function( _skill )
 {
 	if (_skill == null || _skill.isGarbage()) return false;
-	if (_skill.getID() in ::SupportiveBros.HealableNegativeEffectIDs) return true;
-	if (_skill.isType(::Const.SkillType.DamageOverTime)) return true;
-	return false;
+	return _skill.getID() in ::SupportiveBros.BattleMedicCurableEffectIDs;
 };
 
 // -----------------------------------------------------------------------------------------

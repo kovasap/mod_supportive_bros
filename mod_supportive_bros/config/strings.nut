@@ -8,16 +8,31 @@ local newPerks = [
 	// -------------------------------------------------------------------------------------
 	{
 		Key = "SB_Healer",
-		Name = "Healer",
+		Name = "Battle Medic",
 		Description = ::UPD.getDescription({
-			Fluff = "A steady hand, clean linen, and the right salve can pull a brother back from the brink.",
+			Fluff = "A steady hand amid clash of steel and roar of battle — no brother bleeds out on your watch.",
 			Effects = [
 				{
 					Type = ::UPD.EffectType.Passive,
 					Description = [
-						"[$ $|Skill+bandage_ally_skill] costs only " + ::MSU.Text.colorPositive("2") + " [Action Points|Concept.ActionPoints]",
-						"[$ $|Skill+bandage_ally_skill] heals " + ::MSU.Text.colorPositive("15") + " [Hitpoints|Concept.Hitpoints] and cures all negative [Status Effects|Concept.StatusEffect]",
-						"[$ $|Skill+bandage_ally_skill] can treat any [Injury|Concept.InjuryTemporary] received during the current battle, regardless of when it was inflicted"
+						"[$ $|Skill+bandage_ally_skill] costs only " + ::MSU.Text.colorPositive("2") + " [Action Points|Concept.ActionPoints] and can be used even while you or the target are [Engaged in Melee|Concept.ZoneOfControl]",
+						"[$ $|Skill+bandage_ally_skill] restores " + ::MSU.Text.colorPositive("15") + " [Hitpoints|Concept.Hitpoints] and cures [$ $|Skill+bleeding_effect], Poison, and Acid effects"
+					]
+				}
+			]
+		})
+	},
+	{
+		Key = "SB_Perfumer",
+		Name = "Perfumer",
+		Description = ::UPD.getDescription({
+			Fluff = "A sharp whiff of pungent salts clears the foggiest head in an instant.",
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Active,
+					Description = [
+						"Unlocks the [Smelling Salts|Skill+sb_smelling_salts_skill] skill (once per turn, up to " + ::MSU.Text.colorPositive("2") + " times per battle)",
+						"Removes [$ $|Skill+stunned_effect], [$ $|Skill+dazed_effect], [$ $|Skill+staggered_effect], [$ $|Skill+chilled_effect], and [$ $|Skill+sleeping_effect] from an adjacent ally and restores " + ::MSU.Text.colorPositive("15") + " [Fatigue|Concept.Fatigue]"
 					]
 				}
 			]
@@ -34,6 +49,22 @@ local newPerks = [
 					Description = [
 						"Applying any poison item costs only " + ::MSU.Text.colorPositive("2") + " [Action Points|Concept.ActionPoints] and " + ::MSU.Text.colorPositive("5") + " [Fatigue|Concept.Fatigue]",
 						"Using a poison item additionally coats the weapons of all adjacent allies with the same poison"
+					]
+				}
+			]
+		})
+	},
+	{
+		Key = "SB_BackFromTheBrink",
+		Name = "Back from the Brink",
+		Description = ::UPD.getDescription({
+			Fluff = "Even a brother half in the grave can fight on with the right draught.",
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Active,
+					Description = [
+						"Unlocks the [Back from the Brink|Skill+sb_back_from_the_brink_skill] skill (once per battle, not usable while [Engaged in Melee|Concept.ZoneOfControl])",
+						"Heals " + ::MSU.Text.colorPositive("50%") + " of the [Hitpoint|Concept.Hitpoints] damage an adjacent ally has sustained and lets them ignore all [Injuries|Concept.InjuryTemporary] for " + ::MSU.Text.colorPositive("3") + " turns"
 					]
 				}
 			]

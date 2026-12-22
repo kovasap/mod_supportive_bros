@@ -1,7 +1,7 @@
 // =========================================================================================
 // Supportive Bros - Alchemist Special Perk Group
 // =========================================================================================
-// T1: Healer | T4: Poisoner | T7 (mapped from T9): Master of Fire
+// T1: Battle Medic | T2: Perfumer | T4: Poisoner | T6: Back from the Brink | T7: Master of Fire
 // =========================================================================================
 
 this.pg_special_sb_alchemist <- ::inherit(::DynamicPerks.Class.SpecialPerkGroup, {
@@ -53,11 +53,11 @@ this.pg_special_sb_alchemist <- ::inherit(::DynamicPerks.Class.SpecialPerkGroup,
 		this.m.Chance = 3;
 		this.m.Tree = [
 			["perk.sb_healer"],
-			[],
+			["perk.sb_perfumer"],
 			[],
 			["perk.sb_poisoner"],
 			[],
-			[],
+			["perk.sb_back_from_the_brink"],
 			["perk.sb_master_of_fire"]
 		];
 	}

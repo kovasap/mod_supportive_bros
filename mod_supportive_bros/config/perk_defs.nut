@@ -13,12 +13,28 @@
 		IconDisabled = "ui/perks/perk_sb_healer_sw.png"
 	},
 	{
+		ID = "perk.sb_perfumer",
+		Script = "scripts/skills/perks/perk_sb_perfumer",
+		Name = ::Const.Strings.PerkName.SB_Perfumer,
+		Tooltip = ::Const.Strings.PerkDescription.SB_Perfumer,
+		Icon = "ui/perks/perk_sb_perfumer.png",
+		IconDisabled = "ui/perks/perk_sb_perfumer_sw.png"
+	},
+	{
 		ID = "perk.sb_poisoner",
 		Script = "scripts/skills/perks/perk_sb_poisoner",
 		Name = ::Const.Strings.PerkName.SB_Poisoner,
 		Tooltip = ::Const.Strings.PerkDescription.SB_Poisoner,
 		Icon = "ui/perks/perk_sb_poisoner.png",
 		IconDisabled = "ui/perks/perk_sb_poisoner_sw.png"
+	},
+	{
+		ID = "perk.sb_back_from_the_brink",
+		Script = "scripts/skills/perks/perk_sb_back_from_the_brink",
+		Name = ::Const.Strings.PerkName.SB_BackFromTheBrink,
+		Tooltip = ::Const.Strings.PerkDescription.SB_BackFromTheBrink,
+		Icon = "ui/perks/perk_sb_back_from_the_brink.png",
+		IconDisabled = "ui/perks/perk_sb_back_from_the_brink_sw.png"
 	},
 	{
 		ID = "perk.sb_master_of_fire",
