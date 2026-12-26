@@ -102,7 +102,7 @@ Three new **Special Perk Groups** have been added. As Special Perk Groups, they 
 | **T1** | **Battle Medic** | Bandages cost **2 AP**, can be used even while you or the target are **Engaged in Melee**, restore **15 HP**, and cure **Bleeding**, **Poison**, and **Acid** effects. |
 | **T2** | **Perfumer** | Unlocks the **Smelling Salts** active skill (**3 AP, 15 Fat**, Range 1, once per turn, up to **2 uses per battle**): removes **Stunned**, **Dazed**, **Staggered**, **Chilled**, and **Sleeping** from an adjacent ally and restores **15 Fatigue**. |
 | **T4** | **Poisoner** | Applying any poison item costs only **2 AP and 5 Fat**, and additionally coats the weapons of **all adjacent allied brothers** with the same poison. |
-| **T6** | **Back from the Brink** | Unlocks the **Back from the Brink** active skill (**5 AP, 15 Fat**, Range 1, **once per battle**, not usable while engaged in melee): heals **50%** of the HP damage an adjacent ally has sustained and lets them ignore all injuries for **3 turns**. |
+| **T6** | **Rejuvenating Formula** | Unlocks the **Rejuvenating Formula** active skill (**5 AP, 15 Fat**, Range 0–1, **once per battle**, usable even while engaged in melee): heals **60%–100%** of maximum HP on self or an adjacent ally and lets them ignore all injuries for **3 turns**. |
 | **T7** | **Master of Fire** | All fire effects applied by this character have **triple duration** (e.g., Fire Pots and Flaming Arrows burn for **6 rounds** instead of 2). Fire damage dealt by this character (including burning tiles they created) has a **33% lower injury threshold**, making burn injuries much more likely. |
 
 ### Musician

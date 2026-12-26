@@ -1,7 +1,7 @@
 // =========================================================================================
 // Supportive Bros - Alchemist Special Perk Group
 // =========================================================================================
-// T1: Battle Medic | T2: Perfumer | T4: Poisoner | T6: Back from the Brink | T7: Master of Fire
+// T1: Battle Medic | T2: Perfumer | T4: Poisoner | T6: Rejuvenating Formula | T7: Master of Fire
 // =========================================================================================
 
 this.pg_special_sb_alchemist <- ::inherit(::DynamicPerks.Class.SpecialPerkGroup, {

@@ -5,8 +5,8 @@ this.sb_back_from_the_brink_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.sb_back_from_the_brink";
-		this.m.Name = "Back from the Brink";
-		this.m.Description = "Pulled back from death's door by potent alchemical restoratives, this character completely ignores the effects of all injuries.";
+		this.m.Name = "Rejuvenating Formula";
+		this.m.Description = "Invigorated by a potent alchemical restorative, this character completely ignores the effects of all injuries.";
 		this.m.Icon = "skills/sb_back_from_the_brink.png";
 		this.m.IconMini = "perk_37_mini";
 		this.m.Overlay = "perk_55";
@@ -18,7 +18,7 @@ this.sb_back_from_the_brink_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "Pulled back from death's door by potent alchemical restoratives, this character ignores the effects of all injuries for [color=" + ::Const.UI.Color.PositiveValue + "]" + this.m.TurnsLeft + "[/color] more turn(s).";
+		return "Invigorated by a potent alchemical restorative, this character ignores the effects of all injuries for [color=" + ::Const.UI.Color.PositiveValue + "]" + this.m.TurnsLeft + "[/color] more turn(s).";
 	}
 
 	function getTooltip()

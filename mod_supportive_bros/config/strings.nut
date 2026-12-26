@@ -56,15 +56,15 @@ local newPerks = [
 	},
 	{
 		Key = "SB_BackFromTheBrink",
-		Name = "Back from the Brink",
+		Name = "Rejuvenating Formula",
 		Description = ::UPD.getDescription({
-			Fluff = "Even a brother half in the grave can fight on with the right draught.",
+			Fluff = "Even a brother half in the grave can fight on at full strength with the right draught.",
 			Effects = [
 				{
 					Type = ::UPD.EffectType.Active,
 					Description = [
-						"Unlocks the [Back from the Brink|Skill+sb_back_from_the_brink_skill] skill (once per battle, not usable while [Engaged in Melee|Concept.ZoneOfControl])",
-						"Heals " + ::MSU.Text.colorPositive("50%") + " of the [Hitpoint|Concept.Hitpoints] damage an adjacent ally has sustained and lets them ignore all [Injuries|Concept.InjuryTemporary] for " + ::MSU.Text.colorPositive("3") + " turns"
+						"Unlocks the [Rejuvenating Formula|Skill+sb_back_from_the_brink_skill] skill (once per battle, usable on self or an adjacent ally even while [Engaged in Melee|Concept.ZoneOfControl])",
+						"Restores " + ::MSU.Text.colorPositive("60% - 100%") + " of maximum [Hitpoints|Concept.Hitpoints] and lets the target ignore all [Injuries|Concept.InjuryTemporary] for " + ::MSU.Text.colorPositive("3") + " turns"
 					]
 				}
 			]

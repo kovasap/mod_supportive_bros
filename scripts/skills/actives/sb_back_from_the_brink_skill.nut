@@ -1,14 +1,15 @@
 this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 	m = {
 		IsSpent = false,
-		HealMissingPct = 0.5,
+		HealPctMin = 60,
+		HealPctMax = 100,
 		IgnoreInjuriesTurns = 3
 	},
 	function create()
 	{
 		this.m.ID = "actives.sb_back_from_the_brink";
-		this.m.Name = "Back from the Brink";
-		this.m.Description = "Administer a potent emergency restorative to an adjacent brother, healing half of their missing Hitpoints and letting them ignore all injuries for 3 turns. Can not be used while engaged in melee.";
+		this.m.Name = "Rejuvenating Formula";
+		this.m.Description = "Administer a potent alchemical restorative to yourself or an adjacent brother — even while engaged in melee — restoring 60% to 100% of their maximum Hitpoints and letting them ignore all injuries for 3 turns.";
 		this.m.Icon = "skills/sb_back_from_the_brink.png";
 		this.m.IconDisabled = "skills/sb_back_from_the_brink_sw.png";
 		this.m.Overlay = "perk_55";
@@ -28,9 +29,9 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 		this.m.IsIgnoredAsAOO = true;
 		this.m.ActionPointCost = 5;
 		this.m.FatigueCost = 15;
-		this.m.MinRange = 1;
+		this.m.MinRange = 0;
 		this.m.MaxRange = 1;
-		this.m.HD_UsableWhileEngagedInMelee = false;
+		this.m.HD_UsableWhileEngagedInMelee = true;
 	}
 
 	function getTooltip()
@@ -42,7 +43,7 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Restore " + ::MSU.Text.colorPositive("50%") + " of the [Hitpoint|Concept.Hitpoints] damage an adjacent ally has sustained")
+				text = ::Reforged.Mod.Tooltips.parseString("Restore " + ::MSU.Text.colorPositive(this.m.HealPctMin + "%") + " to " + ::MSU.Text.colorPositive(this.m.HealPctMax + "%") + " of maximum [Hitpoints|Concept.Hitpoints] to yourself or an adjacent ally (usable even while [Engaged in Melee|Concept.ZoneOfControl])")
 			},
 			{
 				id = 11,
@@ -97,12 +98,12 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 
 		local target = _targetTile.getEntity();
 		local user = this.getContainer().getActor();
-		if (target == null || target.getID() == user.getID())
+		if (target == null)
 		{
 			return false;
 		}
 
-		if (!user.isAlliedWith(target) || target.getFaction() != user.getFaction())
+		if (target.getID() != user.getID() && (!user.isAlliedWith(target) || target.getFaction() != user.getFaction()))
 		{
 			return false;
 		}
@@ -137,7 +138,8 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 		this.m.IsSpent = true;
 
 		local missingHP = target.getHitpointsMax() - target.getHitpoints();
-		local healAmount = missingHP > 0 ? ::Math.ceil(missingHP * this.m.HealMissingPct) : 0;
+		local rolledHeal = ::Math.ceil(target.getHitpointsMax() * (::Math.rand(this.m.HealPctMin, this.m.HealPctMax) * 0.01));
+		local healAmount = missingHP > 0 ? ::Math.min(missingHP, rolledHeal) : 0;
 
 		if (healAmount > 0)
 		{
@@ -162,7 +164,9 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 		this.spawnIcon("perk_55", _targetTile);
 		if (!target.isHiddenToPlayer())
 		{
-			local msg = ::Const.UI.getColorizedEntityName(_user) + " pulls " + ::Const.UI.getColorizedEntityName(target) + " back from the brink";
+			local msg = target.getID() == _user.getID()
+				? ::Const.UI.getColorizedEntityName(_user) + " drinks a Rejuvenating Formula"
+				: ::Const.UI.getColorizedEntityName(_user) + " administers a Rejuvenating Formula to " + ::Const.UI.getColorizedEntityName(target);
 			if (healAmount > 0)
 			{
 				msg += " (+" + healAmount + " HP)";
