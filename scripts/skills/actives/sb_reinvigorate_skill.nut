@@ -12,9 +12,9 @@ this.sb_reinvigorate_skill <- ::inherit("scripts/skills/skill", {
 		this.m.IconDisabled = "skills/sb_reinvigorate_sw.png";
 		this.m.Overlay = "status_effect_56";
 		this.m.SoundOnUse = [
-			"sounds/combat/hd_lute_song_02.wav",
-			"sounds/combat/hd_lute_song_03.wav",
-			"sounds/combat/hd_lute_song_04.wav"
+			"sounds/combat/sb_flute_reinvigorate_01.wav",
+			"sounds/combat/sb_flute_reinvigorate_02.wav",
+			"sounds/combat/sb_flute_reinvigorate_03.wav"
 		];
 		this.m.Type = ::Const.SkillType.Active;
 		this.m.Order = ::Const.SkillOrder.UtilityTargeted;

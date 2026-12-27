@@ -47,7 +47,7 @@ A carved wooden two-handed flute (`280` crowns, `-2` Max Fatigue) sold in town m
   - **If the brother already ended their turn**: treats them as if they had waited instead (applies Hardened's *Waiting* effect) and moves them **next in the turn order**.
   - **If the brother waited**: removes the *Waiting* effect and moves them **next in the turn order**.
   - **Always**: restores **6 AP** (up to their max AP) to the targeted brother.
-- **Distracting Dirge** *(7 AP, 30 Fat, 4-tile radius, not usable while engaged in melee)*:
+- **Distracting Dirge** *(7 AP, 20 Fat, 4-tile radius, not usable while engaged in melee)*:
   - All enemies within 4 tiles suffer **-10 Melee Skill** and **-10 Ranged Skill** for **2 turns**.
 
 ### Drums *(2H Musical Instrument — Barbarian Drum)*

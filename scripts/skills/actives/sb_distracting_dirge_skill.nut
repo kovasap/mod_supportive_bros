@@ -14,9 +14,9 @@ this.sb_distracting_dirge_skill <- ::inherit("scripts/skills/skill", {
 		this.m.IconDisabled = "skills/sb_distracting_dirge_sw.png";
 		this.m.Overlay = "status_effect_82";
 		this.m.SoundOnUse = [
-			"sounds/combat/hd_lute_song_02.wav",
-			"sounds/combat/hd_lute_song_03.wav",
-			"sounds/combat/hd_lute_song_04.wav"
+			"sounds/combat/sb_flute_dirge_01.wav",
+			"sounds/combat/sb_flute_dirge_02.wav",
+			"sounds/combat/sb_flute_dirge_03.wav"
 		];
 		this.m.Type = ::Const.SkillType.Active;
 		this.m.Order = ::Const.SkillOrder.NonTargeted;
@@ -27,7 +27,7 @@ this.sb_distracting_dirge_skill <- ::inherit("scripts/skills/skill", {
 		this.m.IsAttack = false;
 		this.m.IsIgnoredAsAOO = true;
 		this.m.ActionPointCost = 7;
-		this.m.FatigueCost = 30;
+		this.m.FatigueCost = 20;
 		this.m.HD_UsableWhileEngagedInMelee = false;
 	}
 

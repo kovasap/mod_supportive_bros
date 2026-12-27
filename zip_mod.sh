@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 MOD_NAME="mod_supportive_bros"
 ZIP_FILE="${MOD_NAME}.zip"
-CONTENTS=(scripts "${MOD_NAME}" gfx brushes)
+CONTENTS=(scripts "${MOD_NAME}" gfx brushes sounds)
 
 if ! command -v zip >/dev/null 2>&1; then
 	echo "error: 'zip' is required but was not found in PATH" >&2
