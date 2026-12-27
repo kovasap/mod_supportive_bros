@@ -2,6 +2,8 @@
 
 A Battle Brothers overhaul add-on that reworks and expands support items, company banner tactics, consumables, and specialized support perk groups for **Reforged** and **Hardened**.
 
+An overview of this mod and some others I've been working on can be found at https://www.youtube.com/watch?v=g02Lj_zP2b8.  This might be outdated as I change things.
+
 ## Motivation
 
 While working on https://github.com/kovasap/mod_balanced_backgrounds, I realized that there are many generated characters that do not natively have good combat stats (mAtk, mDef, rAtk).
