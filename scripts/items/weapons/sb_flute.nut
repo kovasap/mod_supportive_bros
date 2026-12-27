@@ -15,8 +15,8 @@ this.sb_flute <- ::inherit("scripts/items/weapons/weapon", {
 		this.m.IsDoubleGrippable = false;
 		this.m.AddGenericSkill = true;
 		this.m.ShowQuiver = false;
-		this.m.ShowArmamentIcon = false;
-		this.m.ArmamentIcon = "";
+		this.m.ShowArmamentIcon = true;
+		this.m.ArmamentIcon = "icon_sb_flute";
 		this.m.Value = 280;
 		this.m.Condition = 6.0;
 		this.m.ConditionMax = 6.0;

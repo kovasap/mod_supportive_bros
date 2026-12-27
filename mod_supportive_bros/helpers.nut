@@ -29,12 +29,117 @@
 	return _actor.getSkills().hasSkill("perk.sb_musical_mastery") ? 1 : 0;
 };
 
+::SupportiveBros.InstrumentBagSkills <- {
+	["weapon.lute"] = [
+		{ ID = "actives.hd_battle_song", Script = "scripts/skills/actives/hd_battle_song_skill" },
+		{ ID = "actives.sb_energizing_earworm", Script = "scripts/skills/actives/sb_energizing_earworm_skill" }
+	],
+	["weapon.sb_flute"] = [
+		{ ID = "actives.sb_reinvigorate", Script = "scripts/skills/actives/sb_reinvigorate_skill" },
+		{ ID = "actives.sb_distracting_dirge", Script = "scripts/skills/actives/sb_distracting_dirge_skill" }
+	],
+	["weapon.barbarian_drum"] = [
+		{ ID = "actives.drums_of_war", Script = "scripts/skills/actives/drums_of_war_skill" },
+		{ ID = "actives.sb_hasten", Script = "scripts/skills/actives/sb_hasten_skill" }
+	],
+	["weapon.sb_horn"] = [
+		{ ID = "actives.sb_horn_hold_steady", Script = "scripts/skills/actives/sb_horn_hold_steady_skill" },
+		{ ID = "actives.sb_horn_onslaught", Script = "scripts/skills/actives/sb_horn_onslaught_skill" }
+	]
+};
+
+// Re-derives an actor's Weapon / Shield appearance cleanly from their currently equipped items.
+::SupportiveBros.restoreEquippedWeaponAppearance <- function( _actor )
+{
+	if (_actor == null || _actor.isNull() || !_actor.isAlive() || _actor.isDying()) return;
+	local items = _actor.getItems();
+	if (items == null) return;
+	local app = items.getAppearance();
+	if (app == null) return;
+
+	app.Weapon = "";
+	app.TwoHanded = false;
+	app.Shield = "";
+
+	local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+	if (mh != null)
+	{
+		mh.updateAppearance();
+		if (("ShowArmamentIcon" in mh.m) && mh.m.ShowArmamentIcon && ("IsBloodied" in mh.m) && mh.m.IsBloodied && ("ArmamentIcon" in mh.m) && ::doesBrushExist(mh.m.ArmamentIcon + "_bloodied"))
+		{
+			app.Weapon = mh.m.ArmamentIcon + "_bloodied";
+		}
+	}
+
+	local oh = items.getItemAtSlot(::Const.ItemSlot.Offhand);
+	if (oh != null)
+	{
+		oh.updateAppearance();
+	}
+
+	items.updateAppearance();
+};
+
+// Briefly swaps the actor's held tactical sprite to the bagged instrument while playing,
+// then restores their actually equipped weapon/shield after the song animation finishes.
+::SupportiveBros.playBagInstrumentSwapVisual <- function( _user, _skill )
+{
+	if (_user == null || _user.isNull() || !_user.isAlive() || _user.isDying()) return;
+	if (!_user.isPlacedOnMap() || _user.isHiddenToPlayer()) return;
+	if (_skill == null) return;
+
+	local item = _skill.getItem();
+	if (item == null || item.isNull()) return;
+	if (item.getCurrentSlotType() != ::Const.ItemSlot.Bag) return;
+
+	local instIcon = ("ArmamentIcon" in item.m) ? item.m.ArmamentIcon : "";
+	if (instIcon == "" || !::doesBrushExist(instIcon)) return;
+
+	local items = _user.getItems();
+	if (items == null) return;
+	local app = items.getAppearance();
+	if (app == null) return;
+
+	if (!("SB_VisualSwapToken" in _user.m))
+	{
+		_user.m.SB_VisualSwapToken <- 0;
+	}
+	_user.m.SB_VisualSwapToken++;
+	local token = _user.m.SB_VisualSwapToken;
+
+	local isTwoHanded = item.getBlockedSlotType() != null;
+	app.Weapon = instIcon;
+	app.TwoHanded = isTwoHanded;
+	app.LowerWeapon = false;
+	if (isTwoHanded)
+	{
+		app.Shield = "";
+	}
+	items.updateAppearance();
+
+	local actorRef = ::WeakTableRef(_user);
+	::Time.scheduleEvent(::TimeUnit.Virtual, 950, function( _tag ) {
+		if (_tag.Actor == null || _tag.Actor.isNull()) return;
+		local a = _tag.Actor.get();
+		if (a == null || !a.isAlive() || a.isDying()) return;
+		if (!("SB_VisualSwapToken" in a.m) || a.m.SB_VisualSwapToken != _tag.Token) return;
+		::SupportiveBros.restoreEquippedWeaponAppearance(a);
+	}, {
+		Actor = actorRef,
+		Token = token
+	});
+};
+
 // Called whenever any musical item skill is executed.
-// Handles Dancing Feet (+3 AP), Musical Mastery (random affected bro positive morale check),
-// and Aggressive Song (negative morale check to enemies within AoE).
+// Handles One Man Band visual swap, Dancing Feet (+3 AP), War Song (+15 MAtk),
+// Musical Mastery (random affected bro positive morale check),
+// and Aggressive Song (negative morale check to up to 2 random enemies within AoE).
 ::SupportiveBros.onMusicalSkillUsed <- function( _user, _skill, _affectedAllies, _aoeRadius )
 {
 	if (_user == null || _user.isNull() || !_user.isAlive()) return;
+
+	// T5: One Man Band - briefly swap visual appearance to the bagged instrument
+	::SupportiveBros.playBagInstrumentSwapVisual(_user, _skill);
 
 	// T1: Dancing Feet - restore 3 AP on any musical item skill use
 	if (_user.getSkills().hasSkill("perk.sb_dancing_feet"))
@@ -62,7 +167,7 @@
 		}
 	}
 
-	// T5: Musical Mastery - positive morale check to one randomly selected affected brother
+	// T6: Musical Mastery - positive morale check to one randomly selected affected brother
 	if (_user.getSkills().hasSkill("perk.sb_musical_mastery") && _affectedAllies != null && _affectedAllies.len() > 0)
 	{
 		local candidates = [];
@@ -83,10 +188,11 @@
 		}
 	}
 
-	// T6: Aggressive Song - negative morale check to all enemies in the AoE of the song
+	// T7: Aggressive Song - negative morale check to up to 2 randomly selected enemies in the AoE
 	if (_user.getSkills().hasSkill("perk.sb_aggressive_song") && _aoeRadius > 0 && _user.isPlacedOnMap())
 	{
 		local myTile = _user.getTile();
+		local candidates = [];
 		foreach (actor in ::Tactical.Entities.getAllInstancesAsArray())
 		{
 			if (actor == null || !actor.isAlive() || actor.isDying() || !actor.isPlacedOnMap()) continue;
@@ -94,7 +200,17 @@
 			if (actor.getMoraleState() == ::Const.MoraleState.Ignore || actor.getMoraleState() == ::Const.MoraleState.Fleeing) continue;
 			if (actor.getTile().getDistanceTo(myTile) > _aoeRadius) continue;
 
-			actor.checkMorale(-1, 0, ::Const.MoraleCheckType.MentalAttack);
+			candidates.push(actor);
+		}
+
+		local maxTargets = 2;
+		while (candidates.len() > 0 && maxTargets > 0)
+		{
+			local idx = ::Math.rand(0, candidates.len() - 1);
+			local target = candidates[idx];
+			candidates.remove(idx);
+			target.checkMorale(-1, 0, ::Const.MoraleCheckType.MentalAttack);
+			maxTargets--;
 		}
 	}
 };

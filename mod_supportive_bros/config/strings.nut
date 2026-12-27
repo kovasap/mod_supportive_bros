@@ -121,6 +121,22 @@ local newPerks = [
 		})
 	},
 	{
+		Key = "SB_OneManBand",
+		Name = "One Man Band",
+		Description = ::UPD.getDescription({
+			Fluff = "A flute on the hip, a horn at the belt, a drum slung behind — a whole marching band in a single pair of hands.",
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"Unlock " + ::MSU.Text.colorPositive("2") + " additional [$ $|Concept.BagSlots]",
+						"Musical instruments placed in your [Bag slots|Concept.BagSlots] can be played directly without switching to them"
+					]
+				}
+			]
+		})
+	},
+	{
 		Key = "SB_MusicalMastery",
 		Name = "Musical Mastery",
 		Description = ::UPD.getDescription({
@@ -146,7 +162,7 @@ local newPerks = [
 				{
 					Type = ::UPD.EffectType.Passive,
 					Description = [
-						"Using a musical instrument skill triggers a negative [Morale Check|Concept.MoraleCheck] on all enemies within its area of effect"
+						"Using a musical instrument skill triggers a negative [Morale Check|Concept.MoraleCheck] on up to " + ::MSU.Text.colorPositive("2") + " randomly selected enemies within its area of effect"
 					]
 				}
 			]

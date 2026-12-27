@@ -36,7 +36,7 @@ All musical instruments (**Lute**, **Flute**, **Drums**, and **War Horn**) can b
 - **Play Battle Song** *(kept from Hardened)*: 5 AP, 20 Fat, 4-tile radius stacking Resolve buff.
 - **Energizing Earworm** *(6 AP, 30 Fat, 4-tile radius, not usable while engaged in melee)*:
   - All non-fleeing, non-stunned allied brothers within 4 tiles gain **Energizing Earworm**, reducing the Fatigue cost of their next ability by **-10 Fatigue**.
-- Both skills fully integrate with all **Musician** perks (Dancing Feet, War Song, Musical Mastery, and Aggressive Song).
+- Both skills fully integrate with all **Musician** perks (Dancing Feet, War Song, One Man Band, Musical Mastery, and Aggressive Song).
 
 ### Flute *(New 2H Musical Instrument)*
 
@@ -112,8 +112,9 @@ Three new **Special Perk Groups** have been added. As Special Perk Groups, they 
 | **T1** | **Dancing Feet** | Using any musical instrument skill (Lute, Flute, Drums, or War Horn) restores **3 AP**. |
 | **T2** | **Quick Hands** | Standard Quick Hands perk — makes swapping between musical instruments and weapons effortless. |
 | **T4** | **War Song** | After using any musical instrument skill, gain **+15 Melee Skill for 2 turns**. |
-| **T5** | **Musical Mastery** | Reduces Fatigue cost of all musical instrument skills by **20%**, increases their AoE radius by **+1 tile**, and triggers a **positive morale check** on one randomly selected affected ally whenever a musical skill is used. |
-| **T6** | **Aggressive Song** | Using a musical instrument skill triggers a **negative morale check** (Mental Attack) on **all enemies within the skill's AoE**. |
+| **T5** | **One Man Band** | Unlocks **+2 Bag Slots** and lets you play musical instruments directly from your bag slots without switching to them (visually swapping to the instrument briefly during the song, then back to your equipped gear). |
+| **T6** | **Musical Mastery** | Reduces Fatigue cost of all musical instrument skills by **20%**, increases their AoE radius by **+1 tile**, and triggers a **positive morale check** on one randomly selected affected ally whenever a musical skill is used. |
+| **T7** | **Aggressive Song** | Using a musical instrument skill triggers a **negative morale check** (Mental Attack) on up to **2 randomly selected enemies** within the skill's AoE. |
 
 ### Cultist
 
