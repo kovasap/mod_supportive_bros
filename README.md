@@ -22,6 +22,7 @@ This mod is my exploration of what these support roles could look like.
 - **Optional (Built-in Support)**:
   - [Expanded Backgrounds & Events (XBE)](https://github.com/Suor/battle-brothers-xbe) — thematic XBE backgrounds automatically receive tailored perk group chances.
   - [Balanced Backgrounds](https://github.com/kovasap/mod_balanced_backgrounds) — queues cleanly after Balanced Backgrounds.
+  - [Crafting Expansion Reforged (Okrane / `mod_CER`)](https://github.com/Sile735/mod_crafting_expansion_reforged) — queues cleanly after `mod_CER`, scales its Goblin Poison, Throwing Net, and Holy Water recipes to 4× materials (single yield), and suppresses fallback recipes to avoid duplicates.
 
 ### Building
 
@@ -101,11 +102,11 @@ Three new **Special Perk Groups** have been added. As Special Perk Groups, they 
 
 | Tier | Perk | Effect |
 | :--- | :--- | :--- |
-| **T1** | **Battle Medic** | Bandages cost **2 AP**, can be used even while you or the target are **Engaged in Melee**, restore **15 HP**, and cure **Bleeding**, **Poison**, and **Acid** effects. |
-| **T2** | **Perfumer** | Unlocks the **Smelling Salts** active skill (**3 AP, 15 Fat**, Range 1, once per turn, up to **2 uses per battle**): removes **Stunned**, **Dazed**, **Staggered**, **Chilled**, and **Sleeping** from an adjacent ally and restores **15 Fatigue**. |
+| **T1** | **Battle Medic** | Applying bandages (**Bandages** and **Medicinally Treated Bandages**) costs only **2 AP**. Additionally allows **Bandages**, **Medicinally Treated Bandages**, **Antidote**, **Smelling Salts**, and **Stabilization** to be used even while you or the target are **Engaged in Melee**. |
+| **T2** | **Perfumer** | Unlocks the **Smelling Salts** active skill (**3 AP, 15 Fat**, Range 1, once per turn, up to **2 uses per battle**, not usable while engaged in melee without *Battle Medic*): removes **Stunned**, **Dazed**, **Staggered**, **Chilled**, and **Sleeping** from an adjacent ally and restores **15 Fatigue**. |
 | **T4** | **Poisoner** | Applying any poison item costs only **2 AP and 5 Fat**, and additionally coats the weapons of **all adjacent allied brothers** with the same poison. |
-| **T6** | **Rejuvenating Formula** | Unlocks the **Rejuvenating Formula** active skill (**5 AP, 15 Fat**, Range 0–1, **once per battle**, usable even while engaged in melee): heals **60%–100%** of maximum HP on self or an adjacent ally and lets them ignore all injuries for **3 turns**. |
-| **T7** | **Master of Fire** | All fire effects applied by this character have **triple duration** (e.g., Fire Pots and Flaming Arrows burn for **6 rounds** instead of 2). Fire damage dealt by this character (including burning tiles they created) has a **33% lower injury threshold**, making burn injuries much more likely. |
+| **T6** | **Stabilization** | Unlocks the **Stabilization** active skill (**5 AP, 15 Fat**, Range 0–1, **once per battle**, not usable while engaged in melee without *Battle Medic*): heals **60%–100%** of maximum HP on self or an adjacent ally and lets them ignore all injuries for **3 turns**. |
+| **T7** | **Master of Fire** | All fire effects applied by this character have **triple duration** (e.g., Fire Pots and Flaming Arrows burn for **6 rounds** instead of 2). Fire damage dealt to enemies has a **33% lower injury threshold**, while friendly brothers caught in your fire take **50% less fire damage** and **cannot suffer burn injuries**. |
 
 ### Musician
 
@@ -166,8 +167,27 @@ Each Special Perk Group has a **base chance** on unlisted backgrounds, multiplie
 
 ---
 
-## Misc Changes
+## Refillable Tactical Consumables & Misc Changes
 
-- **Multi-Use Poisons (`N/3`)**: Goblin Poison and Poisoned Oil (Spider Poison) now have **3 uses** before being consumed, displayed as `N/3` on the item icon. Partial items scale proportionally in sell value and cannot be refilled with repair tools.
-- **Multi-Use Pots & Flasks (`N/2`)**: **Fire Pot**, **Flash Pot**, **Smoke Pot**, **Gravedust Pot** (Reforged), **Acid Flask**, and **Flask of Blessed Water** now have **2 uses** before being consumed (both when thrown from offhand and when slung from the bag via Reforged), displayed as `N/2` on the item icon. Partial pots cannot be refilled by tools or ammunition.
+All **13 in-battle tactical consumables** (Bandages, Medicinally Treated Bandages, Antidote, Poisons, Pots/Flasks, and Throwing Nets) now work like quivers: each item has **1 use per battle (`1/1` → `0/1`)** instead of being destroyed on use, and automatically **refills after battle** using **Medical Supplies**, **Tools**, and/or **Ammunition** (and refills in town as soon as supplies are bought if you were short).
+
+To balance this permanent supply, **crafting is the only way to acquire these consumables** — they no longer appear in any settlement stores and do not drop from enemies, all crafting recipes require **4× vanilla material costs** (and yield `1` permanent item), and new recipes have been added for **Bandages** (from any 4 cloth armors) and **Medicinally Treated Bandages** (heals **15 HP**, cures **Bleeding** and **Acid**, and treats fresh injuries). **Antidotes** now cure **Poisons**, **Acid** (including Lindwurm Acid), **Swarm of Insects**, **Sickness**, and **Intoxication**. *(Pre-battle stash potions and mushrooms — Cat, Lionheart, Iron Will, Second Wind, Night Owl, Strange Mushrooms, Phantom Draught, Fireblood Tonic — remain normal single-use items that disappear when consumed.)*
+
+| Consumable | Post-Battle Refill Cost | Crafting Cost & Materials (4× Vanilla / CER) |
+| :--- | :--- | :--- |
+| **Bandages** | `2` Medical Supplies | `50` crowns, any `4` Cloth Armors *(shirts, tunics, sackcloth, robes, etc.)* |
+| **Medicinally Treated Bandages** *(New)* | `4` Medical Supplies | `250` crowns, `4` Spider Silk + `4` Poison Glands *(restores 15 HP, cures Bleeding & Acid)* |
+| **Antidote** | `4` Medical Supplies | `200` crowns, `8` Ghoul Teeth *(cures Poisons, Acid, Swarm of Insects, Sickness & Intoxication)* |
+| **Goblin Poison** | `4` Medical Supplies | `200` crowns, `4` Poison Glands + `4` Acidic Saliva *(x1, CER-compatible)* |
+| **Poisoned Oil** | `5` Medical Supplies | `300` crowns, `8` Poison Glands |
+| **Throwing Net** | `3` Tools | `200` crowns, `4` Serpent Skins *(CER-compatible)* |
+| **Reinforced Throwing Net** | `5` Tools | `200` crowns, `1` Throwing Net + `4` Spider Silk |
+| **Smoke Pot** | `3` Tools + `4` Ammo | `200` crowns, `8` Acidic Saliva + `4` Ghoul Brains *(x1)* |
+| **Flash Pot** | `3` Tools + `5` Ammo | `280` crowns, `8` Glistening Scales + `4` Petrified Screams *(x1)* |
+| **Fire Pot** | `4` Tools + `6` Ammo | `400` crowns, `4` Sulfurous Rocks + `4` Ghoul Teeth *(x1)* |
+| **Gravedust Pot** *(Reforged)* | `4` Medical Supplies + `4` Ammo | `200` crowns, `4` Hollenhund Bones + `4` Petrified Screams + `4` Glistening Scales |
+| **Acid Flask** | `4` Medical Supplies + `3` Tools | `200` crowns, `4` Lindwurm Blood *(x1)* |
+| **Flask of Blessed Water** | `6` Medical Supplies | `700` crowns, `4` Serpent Skins + `8` Geist Tears *(CER-compatible)* |
+
 - **Bandage Treatment Window**: Bandages now treat temporary injuries applied up to **2 rounds** after receiving the injury (up from `1` round in Hardened).
+- **Stacking Poisons**: Both **Spider Poison** (Webknechts & Poisoned Oil) and **Goblin Poison** (Goblin Ambushers & Goblin Poison weapon coats) now **stack** on repeated qualifying hits instead of only refreshing duration, making enemy poison far more dangerous and Antidotes much more valuable.

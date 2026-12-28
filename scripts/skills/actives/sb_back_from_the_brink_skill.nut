@@ -8,8 +8,8 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.sb_back_from_the_brink";
-		this.m.Name = "Rejuvenating Formula";
-		this.m.Description = "Administer a potent alchemical restorative to yourself or an adjacent brother — even while engaged in melee — restoring 60% to 100% of their maximum Hitpoints and letting them ignore all injuries for 3 turns.";
+		this.m.Name = "Stabilization";
+		this.m.Description = "Rapidly stabilize yourself or an adjacent brother, restoring 60% to 100% of their maximum Hitpoints and letting them ignore all injuries for 3 turns.";
 		this.m.Icon = "skills/sb_back_from_the_brink.png";
 		this.m.IconDisabled = "skills/sb_back_from_the_brink_sw.png";
 		this.m.Overlay = "perk_55";
@@ -31,19 +31,35 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 		this.m.FatigueCost = 15;
 		this.m.MinRange = 0;
 		this.m.MaxRange = 1;
-		this.m.HD_UsableWhileEngagedInMelee = true;
+		this.m.HD_UsableWhileEngagedInMelee = false;
+	}
+
+	function onAfterUpdate( _properties )
+	{
+		if (this.getContainer().hasSkill("perk.sb_healer"))
+		{
+			this.m.HD_UsableWhileEngagedInMelee = true;
+		}
+		else
+		{
+			this.m.HD_UsableWhileEngagedInMelee = false;
+		}
 	}
 
 	function getTooltip()
 	{
 		local ret = this.skill.getDefaultUtilityTooltip();
+		local isMedic = this.getContainer().hasSkill("perk.sb_healer");
+		local targetDesc = isMedic
+			? "to yourself or an adjacent ally (even while [Engaged in Melee|Concept.ZoneOfControl])"
+			: "to yourself or an adjacent ally who is not [Engaged in Melee|Concept.ZoneOfControl]";
 
 		ret.extend([
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Restore " + ::MSU.Text.colorPositive(this.m.HealPctMin + "%") + " to " + ::MSU.Text.colorPositive(this.m.HealPctMax + "%") + " of maximum [Hitpoints|Concept.Hitpoints] to yourself or an adjacent ally (usable even while [Engaged in Melee|Concept.ZoneOfControl])")
+				text = ::Reforged.Mod.Tooltips.parseString("Restore " + ::MSU.Text.colorPositive(this.m.HealPctMin + "%") + " to " + ::MSU.Text.colorPositive(this.m.HealPctMax + "%") + " of maximum [Hitpoints|Concept.Hitpoints] " + targetDesc)
 			},
 			{
 				id = 11,
@@ -113,6 +129,11 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 			return false;
 		}
 
+		if (!this.getContainer().hasSkill("perk.sb_healer") && target.HD_isEngagedInMelee())
+		{
+			return false;
+		}
+
 		if (target.getHitpoints() >= target.getHitpointsMax() && !this.hasAnyInjury(target))
 		{
 			return false;
@@ -165,8 +186,8 @@ this.sb_back_from_the_brink_skill <- ::inherit("scripts/skills/skill", {
 		if (!target.isHiddenToPlayer())
 		{
 			local msg = target.getID() == _user.getID()
-				? ::Const.UI.getColorizedEntityName(_user) + " drinks a Rejuvenating Formula"
-				: ::Const.UI.getColorizedEntityName(_user) + " administers a Rejuvenating Formula to " + ::Const.UI.getColorizedEntityName(target);
+				? ::Const.UI.getColorizedEntityName(_user) + " stabilizes themselves"
+				: ::Const.UI.getColorizedEntityName(_user) + " stabilizes " + ::Const.UI.getColorizedEntityName(target);
 			if (healAmount > 0)
 			{
 				msg += " (+" + healAmount + " HP)";

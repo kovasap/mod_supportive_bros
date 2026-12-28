@@ -2,11 +2,10 @@
 // Supportive Bros - Bandage Ally Skill Hook
 // =========================================================================================
 // 1. Misc Change: Raises base TreatableRoundWindow from 1 (Hardened) to 2 rounds.
-// 2. Alchemist T1 Perk (Battle Medic — perk.sb_healer):
+// 2. Refillable 1/1 consumption via findChargedConsumable + SB_consumeUse().
+// 3. Alchemist T1 Perk (Battle Medic — perk.sb_healer):
 //    - Bandages cost only 2 AP.
 //    - Can be applied on brothers (and by a Battle Medic) who are Engaged in Melee.
-//    - Restore 15 Hitpoints.
-//    - Cure Bleeding, Poison (Goblin & Spider), and Acid (Acid & Lindwurm Acid) effects.
 // =========================================================================================
 
 ::SupportiveBros.HooksMod.hook("scripts/skills/actives/bandage_ally_skill", function(q) {
@@ -27,26 +26,25 @@
 		}
 	}
 
+	q.isUsable = @(__original) function()
+	{
+		if (!__original()) return false;
+		local actor = this.getContainer().getActor();
+		return ::SupportiveBros.findChargedConsumable(actor, "accessory.bandage", this.getItem()) != null;
+	}
+
 	q.getTooltip = @() function()
 	{
 		local ret = this.skill.getDefaultUtilityTooltip();
 
 		if (this.getContainer().hasSkill("perk.sb_healer"))
 		{
-			ret.extend([
-				{
-					id = 10,
-					type = "text",
-					icon = "ui/icons/health.png",
-					text = ::Reforged.Mod.Tooltips.parseString("Target yourself or an adjacent ally (even while [Engaged in Melee|Concept.ZoneOfControl]) to restore " + ::MSU.Text.colorPositive("15") + " [Hitpoints|Concept.Hitpoints]")
-				},
-				{
-					id = 11,
-					type = "text",
-					icon = "ui/icons/special.png",
-					text = ::Reforged.Mod.Tooltips.parseString("Cure [$ $|Skill+bleeding_effect], Poison, and Acid effects, and treat any [Injuries|Concept.InjuryTemporary] received within the last " + ::MSU.Text.colorPositive(this.m.TreatableRoundWindow) + " rounds")
-				}
-			]);
+			ret.push({
+				id = 10,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = ::Reforged.Mod.Tooltips.parseString("Target yourself or an adjacent ally (even while [Engaged in Melee|Concept.ZoneOfControl]). Remove [$ $|Skill+bleeding_effect] from that target and treat any [Injuries|Concept.InjuryTemporary] received within the last " + ::MSU.Text.colorPositive(this.m.TreatableRoundWindow) + " rounds")
+			});
 		}
 		else
 		{
@@ -55,6 +53,17 @@
 				type = "text",
 				icon = "ui/icons/special.png",
 				text = ::Reforged.Mod.Tooltips.parseString("Target yourself or an ally who is not [Engaged in Melee|Concept.ZoneOfControl]. Remove [$ $|Skill+bleeding_effect] from that target and treat any [Injuries|Concept.InjuryTemporary] received within the last " + ::MSU.Text.colorPositive(this.m.TreatableRoundWindow) + " rounds")
+			});
+		}
+
+		local actor = this.getContainer().getActor();
+		if (::SupportiveBros.findChargedConsumable(actor, "accessory.bandage", this.getItem()) == null)
+		{
+			ret.push({
+				id = 45,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = ::MSU.Text.colorNegative("Empty — will be refilled after battle")
 			});
 		}
 
@@ -75,21 +84,9 @@
 
 	q.HD_hasTreatableEffects = @() function( _target )
 	{
-		local isMedic = this.getContainer().hasSkill("perk.sb_healer");
-
-		if (isMedic && _target.getHitpoints() < _target.getHitpointsMax())
-		{
-			return true;
-		}
-
 		foreach (skill in _target.getSkills().m.Skills)
 		{
 			if (skill.getID() == "effects.bleeding")
-			{
-				return true;
-			}
-
-			if (isMedic && ::SupportiveBros.isBattleMedicCurable(skill))
 			{
 				return true;
 			}
@@ -110,13 +107,11 @@
 	q.onUse = @() function( _user, _targetTile )
 	{
 		this.spawnIcon("perk_55", _targetTile);
-
-		local isMedic = _user.getSkills().hasSkill("perk.sb_healer");
 		local target = _targetTile.getEntity();
 
 		foreach (skill in target.getSkills().m.Skills)
 		{
-			if (skill.getID() == "effects.bleeding" || (isMedic && ::SupportiveBros.isBattleMedicCurable(skill)))
+			if (skill.getID() == "effects.bleeding")
 			{
 				skill.removeSelf();
 			}
@@ -131,25 +126,19 @@
 			}
 		}
 
-		if (isMedic)
-		{
-			local healAmount = ::Math.min(15, target.getHitpointsMax() - target.getHitpoints());
-			if (healAmount > 0)
-			{
-				target.setHitpoints(target.getHitpoints() + healAmount);
-				target.onUpdateInjuryLayer();
-				if (!target.isHiddenToPlayer())
-				{
-					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " heals " + ::Const.UI.getColorizedEntityName(target) + " for " + healAmount + " hitpoints");
-				}
-			}
-		}
-
 		target.getSkills().update();
 
-		if (!::MSU.isNull(this.getItem()))
+		local bandage = ::SupportiveBros.findChargedConsumable(_user, "accessory.bandage", this.getItem());
+		if (bandage != null && !bandage.isNull())
 		{
-			this.getItem().removeSelf();
+			if (_user.isPlayerControlled() && ("SB_consumeUse" in bandage))
+			{
+				bandage.SB_consumeUse();
+			}
+			else
+			{
+				bandage.removeSelf();
+			}
 		}
 
 		this.updateAchievement("FirstAid", 1, 1);

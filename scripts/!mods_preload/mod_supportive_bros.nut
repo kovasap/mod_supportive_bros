@@ -17,7 +17,8 @@
 	},
 
 	Temp = {
-		MasterOfFireActive = false
+		MasterOfFireActive = false,
+		MasterOfFireFaction = null
 	}
 };
 
@@ -35,6 +36,7 @@ local loadOrder = [
 	">mod_dynamic_perks",
 	">mod_reforged",
 	">mod_hardened",
+	">mod_CER",
 	">mod_backgrounds_and_events",
 	">mod_balanced_backgrounds"
 ];

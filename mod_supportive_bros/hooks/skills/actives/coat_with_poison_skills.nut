@@ -1,15 +1,23 @@
 // =========================================================================================
-// Supportive Bros - Poison Application Skills Hook (Poisoner Perk + 3-Use Consumption)
+// Supportive Bros - Poison Application Skills Hook (Poisoner Perk + Refillable 1/1 Use)
 // =========================================================================================
-// - Consumes 1 use (out of 3) instead of immediately destroying the poison item.
+// - Consumes 1/1 battle use (setting Condition to 0/1 for post-battle refill) instead of
+//   destroying the poison item.
 // - With Alchemist T4 Poisoner perk:
 //     * Applying poison costs only 2 AP and 5 Fat.
 //     * Additionally coats the weapons of all adjacent allied brothers with the same poison.
 // =========================================================================================
 
-local function hookPoisonSkill( _skillPath, _effectID, _oppositeEffectID, _effectScript, _iconOverlay )
+local function hookPoisonSkill( _skillPath, _itemID, _effectID, _oppositeEffectID, _effectScript, _iconOverlay )
 {
 	::SupportiveBros.HooksMod.hook(_skillPath, function(q) {
+		q.isUsable = @(__original) function()
+		{
+			if (!__original()) return false;
+			local actor = this.getContainer().getActor();
+			return ::SupportiveBros.findChargedConsumable(actor, _itemID, this.getItem()) != null;
+		}
+
 		q.onAfterUpdate = @(__original) function( _properties )
 		{
 			__original(_properties);
@@ -32,6 +40,18 @@ local function hookPoisonSkill( _skillPath, _effectID, _oppositeEffectID, _effec
 					text = "[color=" + ::Const.UI.Color.PositiveValue + "]Poisoner:[/color] Additionally coats the weapons of all adjacent allies"
 				});
 			}
+
+			local actor = this.getContainer().getActor();
+			if (::SupportiveBros.findChargedConsumable(actor, _itemID, this.getItem()) == null)
+			{
+				ret.push({
+					id = 45,
+					type = "text",
+					icon = "ui/tooltips/warning.png",
+					text = ::MSU.Text.colorNegative("Empty — will be refilled after battle")
+				});
+			}
+
 			return ret;
 		}
 
@@ -74,15 +94,16 @@ local function hookPoisonSkill( _skillPath, _effectID, _oppositeEffectID, _effec
 				}
 			}
 
-			if (this.m.Item != null && !this.m.Item.isNull())
+			local poisonItem = ::SupportiveBros.findChargedConsumable(_user, _itemID, this.getItem());
+			if (poisonItem != null && !poisonItem.isNull())
 			{
-				if ("SB_consumeUse" in this.m.Item)
+				if (_user.isPlayerControlled() && ("SB_consumeUse" in poisonItem))
 				{
-					this.m.Item.SB_consumeUse();
+					poisonItem.SB_consumeUse();
 				}
 				else
 				{
-					this.m.Item.removeSelf();
+					poisonItem.removeSelf();
 				}
 			}
 
@@ -93,6 +114,7 @@ local function hookPoisonSkill( _skillPath, _effectID, _oppositeEffectID, _effec
 
 hookPoisonSkill(
 	"scripts/skills/actives/coat_with_poison_skill",
+	"accessory.poison",
 	"effects.poison_coat",
 	"effects.spider_poison_coat",
 	"scripts/skills/effects/poison_coat_effect",
@@ -101,6 +123,7 @@ hookPoisonSkill(
 
 hookPoisonSkill(
 	"scripts/skills/actives/coat_with_spider_poison_skill",
+	"accessory.spider_poison",
 	"effects.spider_poison_coat",
 	"effects.poison_coat",
 	"scripts/skills/effects/spider_poison_coat_effect",

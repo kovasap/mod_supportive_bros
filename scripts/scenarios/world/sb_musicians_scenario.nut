@@ -88,7 +88,7 @@ this.sb_musicians_scenario <- ::inherit("scripts/scenarios/world/starting_scenar
 			items.addToBag(::new("scripts/items/weapons/barbarians/drum_item"));
 		}
 
-		// 3. Anatomist (Alchemist) - Dagger + Fire Pot (2/2) equipped; Bandages & Goblin Poison (3/3) in bag
+		// 3. Anatomist (Alchemist) - Dagger + Fire Pot (1/1) equipped; Bandages & Goblin Poison (1/1) in bag
 		{
 			local items = bros[2].getItems();
 			items.equip(::new("scripts/items/weapons/dagger"));
@@ -138,13 +138,15 @@ this.sb_musicians_scenario <- ::inherit("scripts/scenarios/world/starting_scenar
 		stash.add(::new("scripts/items/weapons/lute"));
 		stash.add(::new("scripts/items/weapons/barbarians/drum_item"));
 
-		// Multi-use poisons (3/3) & bandages
+		// Refillable poisons, bandages, treated bandages, antidote, and net (1/1)
 		stash.add(::new("scripts/items/accessory/poison_item"));
 		stash.add(::new("scripts/items/accessory/spider_poison_item"));
 		stash.add(::new("scripts/items/accessory/bandage_item"));
-		stash.add(::new("scripts/items/accessory/bandage_item"));
+		stash.add(::new("scripts/items/accessory/sb_treated_bandage_item"));
+		stash.add(::new("scripts/items/accessory/antidote_item"));
+		stash.add(::new("scripts/items/tools/throwing_net"));
 
-		// All 6 multi-use pots & flasks (2/2)
+		// All 6 refillable pots & flasks (1/1)
 		stash.add(::new("scripts/items/tools/fire_bomb_item"));
 		stash.add(::new("scripts/items/tools/daze_bomb_item"));
 		stash.add(::new("scripts/items/tools/smoke_bomb_item"));

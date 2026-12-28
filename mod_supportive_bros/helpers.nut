@@ -294,12 +294,10 @@
 };
 
 // -----------------------------------------------------------------------------------------
-// Battle Medic Perk: Curable Bleeding, Poison, and Acid Effects
+// Medicinally Treated Bandages: Curable Bleeding and Acid Effects (Poison cured by Antidote)
 // -----------------------------------------------------------------------------------------
 ::SupportiveBros.BattleMedicCurableEffectIDs <- {
 	["effects.bleeding"] = true,
-	["effects.goblin_poison"] = true,
-	["effects.spider_poison"] = true,
 	["effects.acid"] = true,
 	["effects.lindwurm_acid"] = true
 };
@@ -342,6 +340,43 @@
 		return true;
 	}
 	return false;
+};
+
+// -----------------------------------------------------------------------------------------
+// Refillable Consumables Helpers
+// -----------------------------------------------------------------------------------------
+::SupportiveBros.formatRefillCostString <- function( _meds, _tools, _ammo )
+{
+	local parts = [];
+	if (_meds > 0) parts.push(::MSU.Text.colorPositive("" + _meds) + " Medical Supplies");
+	if (_tools > 0) parts.push(::MSU.Text.colorPositive("" + _tools) + " Tools");
+	if (_ammo > 0) parts.push(::MSU.Text.colorPositive("" + _ammo) + " Ammunition");
+	if (parts.len() == 0) return "no supplies";
+	if (parts.len() == 1) return parts[0];
+	if (parts.len() == 2) return parts[0] + " and " + parts[1];
+	return parts[0] + ", " + parts[1] + ", and " + parts[2];
+};
+
+::SupportiveBros.findChargedConsumable <- function( _actor, _itemID, _preferredItem = null )
+{
+	if (_preferredItem != null && !_preferredItem.isNull() && _preferredItem.getID() == _itemID && _preferredItem.m.Condition >= 1.0)
+	{
+		return _preferredItem;
+	}
+
+	if (_actor == null || _actor.isNull()) return null;
+	local items = _actor.getItems();
+	if (items == null) return null;
+
+	foreach (item in items.getAllItems())
+	{
+		if (item != null && item.getID() == _itemID && item.m.Condition >= 1.0)
+		{
+			return item;
+		}
+	}
+
+	return null;
 };
 
 // -----------------------------------------------------------------------------------------

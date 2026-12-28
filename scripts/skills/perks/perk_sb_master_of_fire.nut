@@ -19,7 +19,17 @@ this.perk_sb_master_of_fire <- ::inherit("scripts/skills/skill", {
 	{
 		if (::SupportiveBros.isFireSkill(_skill))
 		{
-			_properties.ThresholdToInflictInjuryMult *= this.m.InjuryThresholdMult;
+			local user = this.getContainer().getActor();
+			if (_targetEntity != null && user != null && _targetEntity.isAlliedWith(user))
+			{
+				// Friendly brothers take 50% less fire damage and suffer no burn injuries
+				_properties.DamageTotalMult *= 0.5;
+				_properties.ThresholdToInflictInjuryMult *= 100.0;
+			}
+			else
+			{
+				_properties.ThresholdToInflictInjuryMult *= this.m.InjuryThresholdMult;
+			}
 		}
 	}
 });

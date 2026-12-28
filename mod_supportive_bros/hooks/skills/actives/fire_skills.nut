@@ -35,9 +35,12 @@
 		}
 
 		local currentRound = ::Time.getRound();
+		local userFaction = _data.User.getFaction();
 		::SupportiveBros.Temp.MasterOfFireActive = true;
+		::SupportiveBros.Temp.MasterOfFireFaction = userFaction;
 		__original(_data);
 		::SupportiveBros.Temp.MasterOfFireActive = false;
+		::SupportiveBros.Temp.MasterOfFireFaction = null;
 
 		// Triple duration of every fire tile created/refreshed in the 7-tile blast
 		local tiles = [ _data.TargetTile ];
@@ -60,6 +63,7 @@
 					tile.Properties.Effect.Timeout = targetTimeout;
 				}
 				tile.Properties.Effect.SB_MasterOfFire <- true;
+				tile.Properties.Effect.SB_MasterOfFireFaction <- userFaction;
 			}
 		}
 	}
@@ -77,10 +81,13 @@
 		}
 
 		local currentRound = ::Time.getRound();
+		local userFaction = _data.User.getFaction();
 		local targetTile = _data.TargetTile;
 		::SupportiveBros.Temp.MasterOfFireActive = true;
+		::SupportiveBros.Temp.MasterOfFireFaction = userFaction;
 		__original(_data);
 		::SupportiveBros.Temp.MasterOfFireActive = false;
+		::SupportiveBros.Temp.MasterOfFireFaction = null;
 
 		if (targetTile != null && targetTile.Properties.Effect != null && targetTile.Properties.Effect.Type == "fire")
 		{
@@ -91,6 +98,7 @@
 				targetTile.Properties.Effect.Timeout = targetTimeout;
 			}
 			targetTile.Properties.Effect.SB_MasterOfFire <- true;
+			targetTile.Properties.Effect.SB_MasterOfFireFaction <- userFaction;
 		}
 	}
 });

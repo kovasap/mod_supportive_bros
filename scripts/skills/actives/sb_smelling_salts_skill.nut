@@ -40,18 +40,35 @@ this.sb_smelling_salts_skill <- ::inherit("scripts/skills/skill", {
 		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
+		this.m.HD_UsableWhileEngagedInMelee = false;
+	}
+
+	function onAfterUpdate( _properties )
+	{
+		if (this.getContainer().hasSkill("perk.sb_healer"))
+		{
+			this.m.HD_UsableWhileEngagedInMelee = true;
+		}
+		else
+		{
+			this.m.HD_UsableWhileEngagedInMelee = false;
+		}
 	}
 
 	function getTooltip()
 	{
 		local ret = this.skill.getDefaultUtilityTooltip();
+		local isMedic = this.getContainer().hasSkill("perk.sb_healer");
+		local targetDesc = isMedic
+			? "from an adjacent ally (even while [Engaged in Melee|Concept.ZoneOfControl])"
+			: "from an adjacent ally who is not [Engaged in Melee|Concept.ZoneOfControl]";
 
 		ret.extend([
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Remove [$ $|Skill+stunned_effect], [$ $|Skill+dazed_effect], [$ $|Skill+staggered_effect], [$ $|Skill+chilled_effect], and [$ $|Skill+sleeping_effect] from an adjacent ally")
+				text = ::Reforged.Mod.Tooltips.parseString("Remove [$ $|Skill+stunned_effect], [$ $|Skill+dazed_effect], [$ $|Skill+staggered_effect], [$ $|Skill+chilled_effect], and [$ $|Skill+sleeping_effect] " + targetDesc)
 			},
 			{
 				id = 11,
@@ -126,6 +143,11 @@ this.sb_smelling_salts_skill <- ::inherit("scripts/skills/skill", {
 		}
 
 		if (!target.isAlive() || target.isDying())
+		{
+			return false;
+		}
+
+		if (!this.getContainer().hasSkill("perk.sb_healer") && target.HD_isEngagedInMelee())
 		{
 			return false;
 		}

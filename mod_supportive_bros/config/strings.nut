@@ -15,8 +15,8 @@ local newPerks = [
 				{
 					Type = ::UPD.EffectType.Passive,
 					Description = [
-						"[$ $|Skill+bandage_ally_skill] costs only " + ::MSU.Text.colorPositive("2") + " [Action Points|Concept.ActionPoints] and can be used even while you or the target are [Engaged in Melee|Concept.ZoneOfControl]",
-						"[$ $|Skill+bandage_ally_skill] restores " + ::MSU.Text.colorPositive("15") + " [Hitpoints|Concept.Hitpoints] and cures [$ $|Skill+bleeding_effect], Poison, and Acid effects"
+						"Applying bandages ([$ $|Skill+bandage_ally_skill] and [$ $|Skill+sb_treated_bandage_skill]) costs only " + ::MSU.Text.colorPositive("2") + " [Action Points|Concept.ActionPoints]",
+						"[$ $|Skill+bandage_ally_skill], [$ $|Skill+sb_treated_bandage_skill], [$ $|Skill+drink_antidote_skill], [Smelling Salts|Skill+sb_smelling_salts_skill], and [Stabilization|Skill+sb_back_from_the_brink_skill] can all be used even while you or the target are [Engaged in Melee|Concept.ZoneOfControl]"
 					]
 				}
 			]
@@ -56,14 +56,14 @@ local newPerks = [
 	},
 	{
 		Key = "SB_BackFromTheBrink",
-		Name = "Rejuvenating Formula",
+		Name = "Stabilization",
 		Description = ::UPD.getDescription({
-			Fluff = "Even a brother half in the grave can fight on at full strength with the right draught.",
+			Fluff = "Even a brother half in the grave can fight on at full strength once stabilized.",
 			Effects = [
 				{
 					Type = ::UPD.EffectType.Active,
 					Description = [
-						"Unlocks the [Rejuvenating Formula|Skill+sb_back_from_the_brink_skill] skill (once per battle, usable on self or an adjacent ally even while [Engaged in Melee|Concept.ZoneOfControl])",
+						"Unlocks the [Stabilization|Skill+sb_back_from_the_brink_skill] skill (once per battle, usable on self or an adjacent ally)",
 						"Restores " + ::MSU.Text.colorPositive("60% - 100%") + " of maximum [Hitpoints|Concept.Hitpoints] and lets the target ignore all [Injuries|Concept.InjuryTemporary] for " + ::MSU.Text.colorPositive("3") + " turns"
 					]
 				}
@@ -74,13 +74,14 @@ local newPerks = [
 		Key = "SB_MasterOfFire",
 		Name = "Master of Fire",
 		Description = ::UPD.getDescription({
-			Fluff = "Pitch, brimstone, and oil bend to your craft — your flames cling and sear to the bone.",
+			Fluff = "Pitch, brimstone, and oil bend to your craft — your flames cling to foes while sparing your own.",
 			Effects = [
 				{
 					Type = ::UPD.EffectType.Passive,
 					Description = [
 						"All fire effects applied by this character have " + ::MSU.Text.colorPositive("triple") + " duration, including burning tiles",
-						"Fire damage dealt by this character has a " + ::MSU.Text.colorPositive("33%") + " lower threshold to inflict [Injuries|Concept.InjuryTemporary]"
+						"Fire damage dealt to enemies has a " + ::MSU.Text.colorPositive("33%") + " lower threshold to inflict [Injuries|Concept.InjuryTemporary]",
+						"Friendly brothers caught in your fire take " + ::MSU.Text.colorPositive("50%") + " less fire damage and cannot suffer burn [Injuries|Concept.InjuryTemporary]"
 					]
 				}
 			]
